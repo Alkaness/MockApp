@@ -1,0 +1,11 @@
+# Optional project-scoped Codex defaults; merge into .codex/config.toml.
+# These are portable examples, not extra settings found in Oformleno's TOML.
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+# Oformleno's observed personal defaults; use only with model/account support:
+# model = "gpt-6.1-sol"
+# model_reasoning_effort = "xhigh"
+
+[sandbox_workspace_write]
+network_access = false

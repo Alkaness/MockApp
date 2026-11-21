@@ -1,0 +1,29 @@
+# Local agent activation; maintained sources live in tools/ai/.
+.agents/
+.codex/
+# Credentials and local data.
+.env
+.env.*
+!.env.example
+private/
+tmp/
+# Select the patterns appropriate to your actual stack.
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist/
+build/
+.next/
+next-env.d.ts
+coverage/
+playwright-report/
+test-results/
+.taste-skill/
+.cache/
+*.tsbuildinfo
+
+# Original SDD package archive (kept locally)
+mockup-sdd.zip
