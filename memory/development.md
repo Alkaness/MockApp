@@ -32,6 +32,7 @@ Latest authoritative state first. Separate current scope from historical records
 
 | Date | Decision and user instruction | Scope and affected paths | Supersedes |
 | --- | --- | --- | --- |
+| 2026-11-21 | User: "choose the best decision for it" (topic mapping). Chosen: catalog ids in state, model gets the catalog and returns ids; exact id/title match on server, otherwise custom topic without materials; no fuzzy matching | plan.md, src/server/topics.ts, mock provider | Open finding "map model topic strings to canonical IDs" |
 | 2026-11-21 | User: "go on, yep write some templates for that"; agent did T002 data, leaving human link review open | data/, src/domain/schemas.ts, src/server/data-loader.ts | none |
 | 2026-11-21 | User: "go on" after T004; agent took T005 (LlmProvider, MockProvider) | src/server/llm/, tests/unit/ | none |
 | 2026-11-21 | User: "move on further" after T001; agent took T004 (InterviewEngine) as the next dependency-free code task | src/domain/, tests/unit/ | none |
@@ -48,8 +49,8 @@ Latest authoritative state first. Separate current scope from historical records
   (checklist in verification.md) and team approval of template/rubric texts.
   Tracks: python-backend, qa, frontend (5 topics each, 11 unique topic ids).
   loadData() validates schemas, weights sum to 1, file name = id, no materials for
-  unknown topics. Data topics have ids; mapping model topic strings to ids is still
-  an open design finding (affects T006/T008). Next candidate: T006.
+  unknown topics. Topic mapping decided and implemented in src/server/topics.ts
+  (normalizeTopics, resolveTopic). Next candidate: T006.
 
 - 2026-11-21: T005 done. LlmProvider.generate(call) returns raw JSON; callers validate
   with llmOutSchemas (retry logic belongs to T006). MockProvider is deterministic:
@@ -104,7 +105,7 @@ Latest authoritative state first. Separate current scope from historical records
 
 - FR-012 and app/plan are P2, but T008/T009 require the preparation plan before
   CP-001; the overall P2 boundary says after CP-002. Decide the first demo scope.
-- Map model topic strings to canonical data IDs; define unknown-topic fallbacks.
+- Resolved 2026-11-21: topic mapping (see plan.md, «Теми: канонічні id і власні теми»).
 - Define the strong/weak cutoff for fractional weighted scores, such as 2.5.
 - Define cross-field state invariants and the total timeout/retry budget.
 - Full AC-501 verification must cover server egress as well as browser requests;

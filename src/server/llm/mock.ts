@@ -59,7 +59,8 @@ function review(turn: Turn, criterionIds: string[]): ReviewOut {
     })),
     strengths: score >= 3 ? ['Відповідь по суті питання'] : [],
     mistakes: score >= 4 ? [] : ['Бракує конкретних прикладів'],
-    strongAnswer: `Сильна відповідь на тему «${turn.slot.topic}» пояснює ключові поняття, наводить приклад з досвіду і згадує обмеження підходу.`,
+    strongAnswer:
+      'Сильна відповідь пояснює ключові поняття, наводить приклад з досвіду і згадує обмеження підходу.',
   };
 }
 
@@ -69,12 +70,12 @@ export class MockProvider implements LlmProvider {
       case 'analyze':
         return structuredClone(ANALYSIS);
       case 'question': {
-        const { slot } = call;
+        const { slot, topicTitle } = call;
         const variants = QUESTIONS[slot.kind];
         const out: QuestionOut = {
           question: variants[slot.index % variants.length].replace(
             '{topic}',
-            slot.topic,
+            topicTitle,
           ),
         };
         return out;

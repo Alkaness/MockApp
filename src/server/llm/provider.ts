@@ -46,7 +46,13 @@ export type ReviewOut = z.infer<typeof reviewOutSchema>;
 
 export type LlmCall =
   | { kind: 'analyze'; text: string; language: Lang }
-  | { kind: 'question'; analysis: VacancyAnalysis; turns: Turn[]; slot: Slot }
+  | {
+      kind: 'question';
+      analysis: VacancyAnalysis;
+      turns: Turn[];
+      slot: Slot;
+      topicTitle: string;
+    }
   | { kind: 'follow_up'; analysis: VacancyAnalysis; turn: Turn }
   | {
       kind: 'review';

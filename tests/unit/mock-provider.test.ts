@@ -59,6 +59,7 @@ describe('MockProvider', () => {
           analysis: state.analysis,
           turns: state.turns,
           slot,
+          topicTitle: slot.topic,
         });
         state = addQuestion(state, out.question);
         state = applyAnswer(state, { answer: answerFor(slot.index) });
@@ -83,6 +84,7 @@ describe('MockProvider', () => {
             analysis: state.analysis,
             turns: state.turns,
             slot,
+            topicTitle: slot.topic,
           });
           state = applyAnswer(addQuestion(state, next.question), {
             answer: answerFor(slot.index),
