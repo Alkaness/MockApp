@@ -32,6 +32,7 @@ Latest authoritative state first. Separate current scope from historical records
 
 | Date | Decision and user instruction | Scope and affected paths | Supersedes |
 | --- | --- | --- | --- |
+| 2026-11-21 | User: "move on further" after T001; agent took T004 (InterviewEngine) as the next dependency-free code task | src/domain/, tests/unit/ | none |
 | 2026-11-21 | User chose a private GitHub repository (Alkaness/MockApp) for T001 CI | Remote, CI | No repository visibility decision |
 | 2026-11-21 | User assigned the unfinished setup to the agent and authorized npm/network access commands; complete setup autonomously when host permissions allow | T001 dependency installation, local Git/agent activation and checks | Any need to ask again for these setup actions |
 | 2026-11-21 | User: "can you just setup all this stuff to be ready to work with"; perform local T001 setup using the proposed stack and offline defaults | app/, src/, tests/, scripts/, package/config files, .github/, tools/ai/, project documentation | No authorization to start T001 |
@@ -40,6 +41,13 @@ Latest authoritative state first. Separate current scope from historical records
 | 2026-11-18 | User asked for an SDD plan for programming the prototype, based on the team's SDD kit | memory/, specs/001-mockup-prototype/, AGENTS.md | none |
 
 ## Last handoff
+
+- 2026-11-21: T004 done. Pure engine in src/domain/interview-engine.ts (startInterview,
+  nextStep, addQuestion, addFollowUp, applyAnswer, finishInterview, parseState with
+  cross-field invariants; status is recomputed, never trusted). 16 Vitest tests;
+  check.sh EXIT 0. Assumptions for team review: theory slots cycle topics,
+  practical topic is topics[4 % n], behavioral topic is `behavioral`, added
+  Turn.followUpSkipped. Next candidate: T005 (MockProvider), needs authorization.
 
 - 2026-11-21 (Claude Code session): network available. npm run setup, setup:repo,
   format, sh scripts/check.sh (lint, format, typecheck, Vitest 6/6, Playwright 1/1)
