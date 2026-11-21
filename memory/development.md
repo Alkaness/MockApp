@@ -47,8 +47,6 @@ Latest authoritative state first. Separate current scope from historical records
   on main (pre-commit check.sh passed); mockup-sdd.zip is git-ignored. CI green on private remote: https://github.com/Alkaness/MockApp/actions/runs/44914191580. T001 marked [x].
   Next: T002 (data) and T004 (engine) are unblocked but not yet authorized;
   resolve the design findings below first.
-  Next: T002 (data) and T004 (engine) are unblocked but not yet authorized;
-  resolve the design findings below first.
 
 ### Earlier handoff (superseded where it conflicts)
 
