@@ -9,14 +9,14 @@
 
 ## Етап 0. Підготовка
 
-- [ ] **T001** Створити репозиторій і каркас: Next.js + TypeScript + Tailwind, ESLint, Prettier, Vitest, Playwright, `scripts/check.sh`, CI, `.env.example`, AI-налаштування з цього комплекту. - CTO
+- [x] **T001** Створити репозиторій і каркас: Next.js + TypeScript + Tailwind, ESLint, Prettier, Vitest, Playwright, `scripts/check.sh`, CI, `.env.example`, AI-налаштування з цього комплекту. - CTO
 
   Обсяг: корінь репозиторію, `scripts/check.sh`, `.github/workflows/ci.yml`, `tools/ai/`.
   Вимоги: FR-009 (лише `LLM_PROVIDER=mock` у CI), принципи 6 і 11.
   Залежності: відповіді на відкриті питання про репозиторій та інструмент агента.
   Завершення: порожній каркас із тестом-заглушкою; `sh scripts/check.sh` завершується з кодом 0; CI зелений; `.env` у `.gitignore`.
   Перевірка: локальний `sh scripts/check.sh`, посилання на реальний запуск CI. Докази: verification.md.
-  Стан 21.11.2026: локально `sh scripts/check.sh` і `npm run build` завершуються з кодом 0; лишається коміт, remote і зелений CI.
+  Стан 21.11.2026: локально `sh scripts/check.sh` і `npm run build` завершуються з кодом 0; CI зелений для 77168fc: https://github.com/Alkaness/MockApp/actions/runs/44914191580
 
 - [ ] **T002** [P] Дані: 3 шаблони вакансій (Junior Python Backend, Junior QA, Junior Frontend), рубрика з 3 критеріями і дескрипторами, 3-5 перевірених матеріалів на кожну тему, Zod-схеми і завантажувач `data/`. - CEO і CTO
 

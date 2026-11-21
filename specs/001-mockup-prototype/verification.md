@@ -1,6 +1,6 @@
 # Перевірка: прототип MockUp
 
-Статус: T001 локально перевірено; CI не запускався; приймання продукту не виконано.
+Статус: T001 завершено (локально і в CI); приймання продукту не виконано.
 Дата: 21.11.2026. Ревізія: локальний Git (`main`) без комітів і remote.
 Середовище: Linux, Node.js 22.19.0, npm 10.9.3, Python 3.12.3;
 LLM_PROVIDER=mock, API-ключ відсутній.
@@ -21,7 +21,7 @@ LLM_PROVIDER=mock, API-ключ відсутній.
 | --- | --- | --- |
 | `sh scripts/check.sh` | EXIT 0: lint, format:check, typecheck, Vitest 6/6, Playwright 1/1 | Каркас проходить усі локальні перевірки в mock-режимі |
 | `npm run build` | EXIT 0 | Продакшн-збірка Next.js працює |
-| CI для ревізії | NOT RUN | ті самі перевірки на чистій машині |
+| CI для ревізії 77168fc | PASS: https://github.com/Alkaness/MockApp/actions/runs/44914191580 | ті самі перевірки на чистій машині (приватний репозиторій Alkaness/MockApp) |
 
 ### T001: підготовка робочого середовища
 
@@ -62,8 +62,7 @@ LLM_PROVIDER=mock, API-ключ відсутній.
 | `npm run build` | EXIT 0 | — |
 | `git check-ignore` | `.env`, `node_modules`, `.next`, `.agents`, `.codex` ігноруються | — |
 
-Залишилось для T001: перший коміт (разом з package-lock.json), вибір GitHub remote
-і реальний зелений запуск CI. Публікація й платні AI-виклики не виконувались. Публікація й платні AI-виклики не виконувались.
+Перший коміт 1405d76; приватний remote Alkaness/MockApp; CI зелений: https://github.com/Alkaness/MockApp/actions/runs/44914191580. Публікація й платні AI-виклики не виконувались. Публікація й платні AI-виклики не виконувались.
 
 ## Реальний режим (T012)
 

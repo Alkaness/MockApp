@@ -9,8 +9,8 @@ Latest authoritative state first. Separate current scope from historical records
   the SDD package, a local application scaffold, development tooling and checks.
   It does not approve all draft product requirements or later feature tasks.
 - Current task: T001, locally verified on 2026-11-21 (deps installed, lockfile
-  generated, local Git initialized, check.sh and build pass). Remaining: remote
-  choice and a real green CI run.
+  generated, local Git initialized, check.sh and build pass). Pushed to private
+  Alkaness/MockApp; CI green for 77168fc (https://github.com/Alkaness/MockApp/actions/runs/44914191580). T001 complete.
 - Standing user authorization: the user explicitly assigned all unfinished setup
   to the agent and authorized npm/network access commands. Do not ask again for
   permission to install dependencies, initialize local Git, or activate local
@@ -44,8 +44,9 @@ Latest authoritative state first. Separate current scope from historical records
 - 2026-11-21 (Claude Code session): network available. npm run setup, setup:repo,
   format, sh scripts/check.sh (lint, format, typecheck, Vitest 6/6, Playwright 1/1)
   and npm run build all exit 0. package-lock.json generated. Initial commit 1405d76
-  on main (pre-commit check.sh passed); mockup-sdd.zip is git-ignored; no remote. T001 stays unchecked until a real CI run is green.
-  Next: team chooses a GitHub remote and visibility (team decision), runs CI.
+  on main (pre-commit check.sh passed); mockup-sdd.zip is git-ignored; no remote. CI green on private remote: https://github.com/Alkaness/MockApp/actions/runs/44914191580. T001 marked [x].
+  Next: T002 (data) and T004 (engine) are unblocked but not yet authorized;
+  resolve the design findings below first.
 
 ### Earlier handoff (superseded where it conflicts)
 
