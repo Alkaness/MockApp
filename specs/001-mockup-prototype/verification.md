@@ -66,6 +66,53 @@ LLM_PROVIDER=mock, API-ключ відсутній.
 
 Перший коміт 1405d76; приватний remote Alkaness/MockApp; CI зелений: https://github.com/Alkaness/MockApp/actions/runs/44914191580. Публікація й платні AI-виклики не виконувались. Публікація й платні AI-виклики не виконувались.
 
+### T002: дані
+
+`tests/unit/data-loader.test.ts`: усі файли `data/` проходять схеми, ваги рубрики дають 1,0,
+кожна тема шаблонів має 3-5 матеріалів; невалідні дані відхиляються (реальні файли в
+тимчасовому каталозі). `sh scripts/check.sh` EXIT 0.
+
+Автоматична перевірка 21.11.2026: `curl -L` з таймаутом 20 с, усі 34 посилання - HTTP 200.
+Це не заміняє перевірку людиною: відкрийте кожне посилання, переконайтеся, що зміст
+відповідає темі й рівню junior, і поставте позначку з ім'ям і датою.
+
+| Тема | Матеріал | URL | HTTP | Перевірено людиною |
+| --- | --- | --- | --- | --- |
+| git | Pro Git (українською) | https://git-scm.com/book/uk/v2 | 200 | [ ] |
+| git | Learn Git Branching (українською) | https://learngitbranching.js.org/?locale=uk | 200 | [ ] |
+| git | GitHub Docs: About Git | https://docs.github.com/en/get-started/using-git/about-git | 200 | [ ] |
+| html-css | MDN: структурування контенту з HTML | https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content | 200 | [ ] |
+| html-css | MDN: CSS | https://developer.mozilla.org/en-US/docs/Web/CSS | 200 | [ ] |
+| html-css | web.dev: Learn CSS | https://web.dev/learn/css | 200 | [ ] |
+| http-rest | MDN: огляд HTTP | https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview | 200 | [ ] |
+| http-rest | MDN: методи HTTP-запитів | https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods | 200 | [ ] |
+| http-rest | MDN: коди статусу HTTP | https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status | 200 | [ ] |
+| http-rest | REST API Tutorial | https://restfulapi.net/ | 200 | [ ] |
+| javascript-core | Сучасний підручник JavaScript (українською) | https://uk.javascript.info/ | 200 | [ ] |
+| javascript-core | MDN: JavaScript Guide | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide | 200 | [ ] |
+| javascript-core | MDN: замикання | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures | 200 | [ ] |
+| python-core | Офіційний підручник Python | https://docs.python.org/3/tutorial/ | 200 | [ ] |
+| python-core | Python: структури даних | https://docs.python.org/3/tutorial/datastructures.html | 200 | [ ] |
+| python-core | Python: помилки та винятки | https://docs.python.org/3/tutorial/errors.html | 200 | [ ] |
+| python-testing | pytest: Get Started | https://docs.pytest.org/en/stable/getting-started.html | 200 | [ ] |
+| python-testing | Python: модуль unittest | https://docs.python.org/3/library/unittest.html | 200 | [ ] |
+| python-testing | Python: unittest.mock | https://docs.python.org/3/library/unittest.mock.html | 200 | [ ] |
+| qa-fundamentals | ISTQB Certified Tester Foundation Level | https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/ | 200 | [ ] |
+| qa-fundamentals | Atlassian: види тестування ПЗ | https://www.atlassian.com/continuous-delivery/software-testing/types-of-software-testing | 200 | [ ] |
+| qa-fundamentals | Guru99: життєвий цикл дефекту | https://www.guru99.com/defect-life-cycle.html | 200 | [ ] |
+| react | React: Швидкий старт (українською) | https://uk.react.dev/learn | 200 | [ ] |
+| react | React: Thinking in React | https://react.dev/learn/thinking-in-react | 200 | [ ] |
+| react | React: Built-in Hooks | https://react.dev/reference/react/hooks | 200 | [ ] |
+| sql-databases | PostgreSQL: вступ до мови SQL | https://www.postgresql.org/docs/current/tutorial-sql.html | 200 | [ ] |
+| sql-databases | SQLBolt: інтерактивні вправи з SQL | https://sqlbolt.com/ | 200 | [ ] |
+| sql-databases | W3Schools: SQL Tutorial | https://www.w3schools.com/sql/ | 200 | [ ] |
+| test-automation | Playwright: Getting started | https://playwright.dev/docs/intro | 200 | [ ] |
+| test-automation | Selenium: документація | https://www.selenium.dev/documentation/ | 200 | [ ] |
+| test-automation | pytest: документація | https://docs.pytest.org/en/stable/ | 200 | [ ] |
+| test-design | Guru99: класи еквівалентності і граничні значення | https://www.guru99.com/equivalence-partitioning-boundary-value-analysis.html | 200 | [ ] |
+| test-design | Guru99: як писати тест-кейси | https://www.guru99.com/test-case.html | 200 | [ ] |
+| test-design | Guru99: вступ до тестування ПЗ | https://www.guru99.com/software-testing-introduction-importance.html | 200 | [ ] |
+
 ## Реальний режим (T012)
 
 | Сесія | Шаблон або вакансія | p90 затримки, с | Токени | Вартість, грн | Невалідні відповіді моделі |

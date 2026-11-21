@@ -32,6 +32,7 @@ Latest authoritative state first. Separate current scope from historical records
 
 | Date | Decision and user instruction | Scope and affected paths | Supersedes |
 | --- | --- | --- | --- |
+| 2026-11-21 | User: "go on, yep write some templates for that"; agent did T002 data, leaving human link review open | data/, src/domain/schemas.ts, src/server/data-loader.ts | none |
 | 2026-11-21 | User: "go on" after T004; agent took T005 (LlmProvider, MockProvider) | src/server/llm/, tests/unit/ | none |
 | 2026-11-21 | User: "move on further" after T001; agent took T004 (InterviewEngine) as the next dependency-free code task | src/domain/, tests/unit/ | none |
 | 2026-11-21 | User chose a private GitHub repository (Alkaness/MockApp) for T001 CI | Remote, CI | No repository visibility decision |
@@ -42,6 +43,13 @@ Latest authoritative state first. Separate current scope from historical records
 | 2026-11-18 | User asked for an SDD plan for programming the prototype, based on the team's SDD kit | memory/, specs/001-mockup-prototype/, AGENTS.md | none |
 
 ## Last handoff
+
+- 2026-11-21: T002 implemented, NOT checked: needs a human to open all 34 links
+  (checklist in verification.md) and team approval of template/rubric texts.
+  Tracks: python-backend, qa, frontend (5 topics each, 11 unique topic ids).
+  loadData() validates schemas, weights sum to 1, file name = id, no materials for
+  unknown topics. Data topics have ids; mapping model topic strings to ids is still
+  an open design finding (affects T006/T008). Next candidate: T006.
 
 - 2026-11-21: T005 done. LlmProvider.generate(call) returns raw JSON; callers validate
   with llmOutSchemas (retry logic belongs to T006). MockProvider is deterministic:

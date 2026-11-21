@@ -1,0 +1,11 @@
+topicId: sql-databases
+items:
+  - title: 'PostgreSQL: вступ до мови SQL'
+    url: https://www.postgresql.org/docs/current/tutorial-sql.html
+    language: en
+  - title: 'SQLBolt: інтерактивні вправи з SQL'
+    url: https://sqlbolt.com/
+    language: en
+  - title: 'W3Schools: SQL Tutorial'
+    url: https://www.w3schools.com/sql/
+    language: en

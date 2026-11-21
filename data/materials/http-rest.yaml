@@ -1,0 +1,14 @@
+topicId: http-rest
+items:
+  - title: 'MDN: огляд HTTP'
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview
+    language: en
+  - title: 'MDN: методи HTTP-запитів'
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods
+    language: en
+  - title: 'MDN: коди статусу HTTP'
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status
+    language: en
+  - title: 'REST API Tutorial'
+    url: https://restfulapi.net/
+    language: en

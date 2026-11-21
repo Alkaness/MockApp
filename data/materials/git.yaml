@@ -1,0 +1,11 @@
+topicId: git
+items:
+  - title: 'Pro Git (українською)'
+    url: https://git-scm.com/book/uk/v2
+    language: uk
+  - title: 'Learn Git Branching (українською)'
+    url: https://learngitbranching.js.org/?locale=uk
+    language: uk
+  - title: 'GitHub Docs: About Git'
+    url: https://docs.github.com/en/get-started/using-git/about-git
+    language: en

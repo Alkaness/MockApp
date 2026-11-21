@@ -1,0 +1,11 @@
+topicId: python-testing
+items:
+  - title: 'pytest: Get Started'
+    url: https://docs.pytest.org/en/stable/getting-started.html
+    language: en
+  - title: 'Python: модуль unittest'
+    url: https://docs.python.org/3/library/unittest.html
+    language: en
+  - title: 'Python: unittest.mock'
+    url: https://docs.python.org/3/library/unittest.mock.html
+    language: en

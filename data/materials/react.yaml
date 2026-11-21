@@ -1,0 +1,11 @@
+topicId: react
+items:
+  - title: 'React: Швидкий старт (українською)'
+    url: https://uk.react.dev/learn
+    language: uk
+  - title: 'React: Thinking in React'
+    url: https://react.dev/learn/thinking-in-react
+    language: en
+  - title: 'React: Built-in Hooks'
+    url: https://react.dev/reference/react/hooks
+    language: en

@@ -1,0 +1,26 @@
+id: frontend
+title: Junior Frontend Developer
+level: junior
+sampleVacancy: |
+  Шукаємо Junior Frontend Developer для розробки інтерфейсів вебзастосунку на React.
+  Ви будете верстати адаптивні сторінки, писати компоненти на JavaScript або
+  TypeScript, працювати з REST API та Git. Очікуємо знання семантичного HTML і
+  сучасного CSS (Flexbox, Grid), розуміння основ JavaScript (області видимості,
+  замикання, асинхронність, промиси), базовий досвід з React і хуками. Буде плюсом
+  досвід з TypeScript і тестуванням компонентів.
+topics:
+  - id: html-css
+    title: HTML і CSS
+    studyHint: Семантична розмітка, доступність, Flexbox, Grid, адаптивність
+  - id: javascript-core
+    title: Основи JavaScript
+    studyHint: Типи, області видимості, замикання, this, промиси і async/await
+  - id: react
+    title: React
+    studyHint: Компоненти, props і стан, хуки, рендеринг списків, ефекти
+  - id: http-rest
+    title: HTTP і REST API
+    studyHint: Методи, коди відповіді, fetch, обробка помилок запитів
+  - id: git
+    title: Git і командна робота
+    studyHint: Гілки, коміти, merge і rebase, pull request і code review

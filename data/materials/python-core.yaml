@@ -1,0 +1,11 @@
+topicId: python-core
+items:
+  - title: 'Офіційний підручник Python'
+    url: https://docs.python.org/3/tutorial/
+    language: en
+  - title: 'Python: структури даних'
+    url: https://docs.python.org/3/tutorial/datastructures.html
+    language: en
+  - title: 'Python: помилки та винятки'
+    url: https://docs.python.org/3/tutorial/errors.html
+    language: en

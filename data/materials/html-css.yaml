@@ -1,0 +1,11 @@
+topicId: html-css
+items:
+  - title: 'MDN: структурування контенту з HTML'
+    url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content
+    language: en
+  - title: 'MDN: CSS'
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS
+    language: en
+  - title: 'web.dev: Learn CSS'
+    url: https://web.dev/learn/css
+    language: en

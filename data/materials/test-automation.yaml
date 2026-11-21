@@ -1,0 +1,11 @@
+topicId: test-automation
+items:
+  - title: 'Playwright: Getting started'
+    url: https://playwright.dev/docs/intro
+    language: en
+  - title: 'Selenium: документація'
+    url: https://www.selenium.dev/documentation/
+    language: en
+  - title: 'pytest: документація'
+    url: https://docs.pytest.org/en/stable/
+    language: en

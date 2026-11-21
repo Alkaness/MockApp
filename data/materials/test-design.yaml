@@ -1,0 +1,11 @@
+topicId: test-design
+items:
+  - title: 'Guru99: класи еквівалентності і граничні значення'
+    url: https://www.guru99.com/equivalence-partitioning-boundary-value-analysis.html
+    language: en
+  - title: 'Guru99: як писати тест-кейси'
+    url: https://www.guru99.com/test-case.html
+    language: en
+  - title: 'Guru99: вступ до тестування ПЗ'
+    url: https://www.guru99.com/software-testing-introduction-importance.html
+    language: en

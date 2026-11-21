@@ -1,0 +1,26 @@
+id: python-backend
+title: Junior Python Backend Developer
+level: junior
+sampleVacancy: |
+  Шукаємо Junior Python Backend Developer у продуктову команду. Ви будете
+  розробляти REST API на Python, писати SQL-запити до PostgreSQL, покривати код
+  тестами pytest і працювати з Git у команді з code review. Очікуємо впевнене
+  знання основ Python (типи даних, функції, винятки, генератори), розуміння HTTP
+  і принципів REST, базові навички SQL та бажання вчитися. Буде плюсом досвід з
+  FastAPI або Django.
+topics:
+  - id: python-core
+    title: Основи Python
+    studyHint: Типи даних, колекції, функції, генератори, обробка винятків
+  - id: http-rest
+    title: HTTP і REST API
+    studyHint: Методи, коди відповіді, заголовки, ідемпотентність, дизайн ресурсів
+  - id: sql-databases
+    title: Бази даних і SQL
+    studyHint: SELECT, JOIN, GROUP BY, індекси, транзакції
+  - id: python-testing
+    title: Тестування на Python
+    studyHint: pytest, фікстури, моки, що і як покривати тестами
+  - id: git
+    title: Git і командна робота
+    studyHint: Гілки, коміти, merge і rebase, pull request і code review

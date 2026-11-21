@@ -1,0 +1,11 @@
+topicId: qa-fundamentals
+items:
+  - title: 'ISTQB Certified Tester Foundation Level'
+    url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    language: en
+  - title: 'Atlassian: види тестування ПЗ'
+    url: https://www.atlassian.com/continuous-delivery/software-testing/types-of-software-testing
+    language: en
+  - title: 'Guru99: життєвий цикл дефекту'
+    url: https://www.guru99.com/defect-life-cycle.html
+    language: en

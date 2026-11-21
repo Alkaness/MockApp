@@ -1,0 +1,11 @@
+topicId: javascript-core
+items:
+  - title: 'Сучасний підручник JavaScript (українською)'
+    url: https://uk.javascript.info/
+    language: uk
+  - title: 'MDN: JavaScript Guide'
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide
+    language: en
+  - title: 'MDN: замикання'
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures
+    language: en
