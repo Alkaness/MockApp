@@ -11,6 +11,7 @@ LLM_PROVIDER=mock, API-ключ відсутній.
 | --- | --- | --- | --- | --- |
 | AC-101-AC-105 | e2e у демо-режимі; межі довжини тексту | [результат] | [шлях] | NOT RUN |
 | AC-201-AC-203, AC-206 (рушій) | Vitest для InterviewEngine | 16/16 PASS: склад 6 слотів, сьоме питання і друге уточнення відхилено, «Не знаю», межа 4000/4001, підроблений стан відхилено | tests/unit/interview-engine.test.ts | PASS (рушій); UI і e2e - T007 |
+| FR-009, AC-501 (провайдер) | Vitest: MockProvider з підміненим `fetch`, що падає | 4 типи викликів валідні, детерміновані; мережевих викликів 0 | tests/unit/mock-provider.test.ts | PASS (провайдер); e2e - T009 |
 | AC-204, AC-205 | Vitest маршрутів; e2e | [результат] | [шлях] | NOT RUN |
 | AC-301-AC-305 | Vitest для scoring і схем; e2e | [результат] | [шлях] | NOT RUN |
 | AC-401-AC-403 | Vitest для PlanBuilder; e2e | [результат] | [шлях] | NOT RUN |

@@ -32,6 +32,7 @@ Latest authoritative state first. Separate current scope from historical records
 
 | Date | Decision and user instruction | Scope and affected paths | Supersedes |
 | --- | --- | --- | --- |
+| 2026-11-21 | User: "go on" after T004; agent took T005 (LlmProvider, MockProvider) | src/server/llm/, tests/unit/ | none |
 | 2026-11-21 | User: "move on further" after T001; agent took T004 (InterviewEngine) as the next dependency-free code task | src/domain/, tests/unit/ | none |
 | 2026-11-21 | User chose a private GitHub repository (Alkaness/MockApp) for T001 CI | Remote, CI | No repository visibility decision |
 | 2026-11-21 | User assigned the unfinished setup to the agent and authorized npm/network access commands; complete setup autonomously when host permissions allow | T001 dependency installation, local Git/agent activation and checks | Any need to ask again for these setup actions |
@@ -41,6 +42,12 @@ Latest authoritative state first. Separate current scope from historical records
 | 2026-11-18 | User asked for an SDD plan for programming the prototype, based on the team's SDD kit | memory/, specs/001-mockup-prototype/, AGENTS.md | none |
 
 ## Last handoff
+
+- 2026-11-21: T005 done. LlmProvider.generate(call) returns raw JSON; callers validate
+  with llmOutSchemas (retry logic belongs to T006). MockProvider is deterministic:
+  answers under 80 chars get answerIncomplete=true; review score by answer length.
+  createProvider refuses openai-compatible with llm_unavailable until T010.
+  Fixtures are in code, not data/mock/. Next: T006 needs T002 (data) first.
 
 - 2026-11-21: T004 done. Pure engine in src/domain/interview-engine.ts (startInterview,
   nextStep, addQuestion, addFollowUp, applyAnswer, finishInterview, parseState with
