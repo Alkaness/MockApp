@@ -44,7 +44,9 @@ Latest authoritative state first. Separate current scope from historical records
 - 2026-11-21 (Claude Code session): network available. npm run setup, setup:repo,
   format, sh scripts/check.sh (lint, format, typecheck, Vitest 6/6, Playwright 1/1)
   and npm run build all exit 0. package-lock.json generated. Initial commit 1405d76
-  on main (pre-commit check.sh passed); mockup-sdd.zip is git-ignored; no remote. CI green on private remote: https://github.com/Alkaness/MockApp/actions/runs/44914191580. T001 marked [x].
+  on main (pre-commit check.sh passed); mockup-sdd.zip is git-ignored. CI green on private remote: https://github.com/Alkaness/MockApp/actions/runs/44914191580. T001 marked [x].
+  Next: T002 (data) and T004 (engine) are unblocked but not yet authorized;
+  resolve the design findings below first.
   Next: T002 (data) and T004 (engine) are unblocked but not yet authorized;
   resolve the design findings below first.
 
