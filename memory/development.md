@@ -9,8 +9,8 @@ Latest authoritative state first. Separate current scope from historical records
   the SDD package, a local application scaffold, development tooling and checks.
   It does not approve all draft product requirements or later feature tasks.
 - Current task: T001, locally verified on 2026-11-21 (deps installed, lockfile
-  generated, local Git initialized, check.sh and build pass). Remaining: first
-  commit, remote choice and a real green CI run.
+  generated, local Git initialized, check.sh and build pass). Remaining: remote
+  choice and a real green CI run.
 - Standing user authorization: the user explicitly assigned all unfinished setup
   to the agent and authorized npm/network access commands. Do not ask again for
   permission to install dependencies, initialize local Git, or activate local
@@ -26,7 +26,7 @@ Latest authoritative state first. Separate current scope from historical records
   and respondent emails stay outside Git.
 - Working tree: scaffold files and the unpacked SDD package are present. Root
   spec.md, plan.md and tasks.md are pointers to specs/001-mockup-prototype/.
-  The original archive is preserved. Local Git repo on `main`, no commits, no remote.
+  The original archive is preserved. Local Git repo on `main`, initial commit 1405d76, no remote.
 
 ## Decision log
 
@@ -42,9 +42,9 @@ Latest authoritative state first. Separate current scope from historical records
 
 - 2026-11-21 (Claude Code session): network available. npm run setup, setup:repo,
   format, sh scripts/check.sh (lint, format, typecheck, Vitest 6/6, Playwright 1/1)
-  and npm run build all exit 0. package-lock.json generated. Nothing committed;
-  no remote. T001 stays unchecked until a real CI run is green.
-  Next: user commits, chooses a GitHub remote and visibility (team decision), runs CI.
+  and npm run build all exit 0. package-lock.json generated. Initial commit 1405d76
+  on main (pre-commit check.sh passed); mockup-sdd.zip is git-ignored; no remote. T001 stays unchecked until a real CI run is green.
+  Next: team chooses a GitHub remote and visibility (team decision), runs CI.
 
 ### Earlier handoff (superseded where it conflicts)
 
