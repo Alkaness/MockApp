@@ -22,7 +22,7 @@ Latest authoritative state first. Separate current scope from historical records
   versions; Node 22.12+ on the 22 branch; Codex for this setup session. No remote
   repository provider, visibility, AI provider or paid budget was selected.
 - Explicit holds: no paid AI API usage until provider and budget are chosen;
-  no public deployment; no repository visibility decision yet; survey responses
+  no public deployment; repository is private (2026-11-21); survey responses
   and respondent emails stay outside Git.
 - Working tree: scaffold files and the unpacked SDD package are present. Root
   spec.md, plan.md and tasks.md are pointers to specs/001-mockup-prototype/.
@@ -32,6 +32,7 @@ Latest authoritative state first. Separate current scope from historical records
 
 | Date | Decision and user instruction | Scope and affected paths | Supersedes |
 | --- | --- | --- | --- |
+| 2026-11-21 | User chose a private GitHub repository (Alkaness/MockApp) for T001 CI | Remote, CI | No repository visibility decision |
 | 2026-11-21 | User assigned the unfinished setup to the agent and authorized npm/network access commands; complete setup autonomously when host permissions allow | T001 dependency installation, local Git/agent activation and checks | Any need to ask again for these setup actions |
 | 2026-11-21 | User: "can you just setup all this stuff to be ready to work with"; perform local T001 setup using the proposed stack and offline defaults | app/, src/, tests/, scripts/, package/config files, .github/, tools/ai/, project documentation | No authorization to start T001 |
 | 2026-11-09 | Team chose the topic MockUp: AI technical-interview trainer for juniors | Whole project | Earlier topic shortlist |
