@@ -32,6 +32,7 @@ Latest authoritative state first. Separate current scope from historical records
 
 | Date | Decision and user instruction | Scope and affected paths | Supersedes |
 | --- | --- | --- | --- |
+| 2026-11-22 | User: "continue on working and also yes you can make commits on your own". Agent commits locally per task; agent took T007 on the provisional T003 design | Git history, app/, src/ui/, tests/e2e/ | none |
 | 2026-11-22 | User: "continue working; if you need to design something, first do it using the claude talk to figma mcp". Design is done in Figma (resolves the open "Figma or design in code" question for T003) | design-handoff.md, specs/001-mockup-prototype/design/, src/ui/copy.uk.ts | T003 dependency "рішення про Figma чи дизайн у коді" |
 | 2026-11-21 | Agent asked whether /api/plan (FR-012, P2) belongs in the first demo; user replied "continue working". Agent took its recommendation: plan included; 3 weakest topics plus topics below 3.0, max 5; behavioral slot excluded. Needs team confirmation at CP-001 | src/domain/plan-builder.ts, src/server/api/plan.ts | Open finding "FR-012 P2 vs T008" and "strong/weak cutoff" (provisional) |
 | 2026-11-21 | User: "i approve 002 and 005 move on to 006". T002 accepted including link review and template/rubric texts; T005 accepted; T006 authorized | tasks.md, src/server/api/, app/api/, src/domain/scoring.ts | T002 open human review |
@@ -47,6 +48,16 @@ Latest authoritative state first. Separate current scope from historical records
 | 2026-11-18 | User asked for an SDD plan for programming the prototype, based on the team's SDD kit | memory/, specs/001-mockup-prototype/, AGENTS.md | none |
 
 ## Last handoff
+
+- 2026-11-22: T007 implemented, not checked (needs a manual keyboard pass by a
+  person and T003 approval). User: "continue on working and also yes you can make
+  commits on your own". Single route `/` with stages vacancy, confirm, interview in
+  src/ui/components/interview-flow.tsx; app/page.tsx passes tracks and topic titles
+  from data/. Finished state shows «Перейти до розбору» disabled until T008.
+  Answer field is read-only after an error so retry resends exactly what is shown.
+  English radio disabled (T018). 5 Playwright tests replace the scaffold test;
+  check.sh EXIT 0. Commits are local only; not pushed, no CI run for T003-T007.
+  Next: T008 after team confirms T003/T007.
 
 - 2026-11-22: T003 designed, not checked (needs team review and the real Figma
   link). User: "continue working; if you need to design something, first do it

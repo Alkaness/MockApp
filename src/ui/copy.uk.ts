@@ -1,10 +1,8 @@
 export const copy = {
   brand: 'MockUp',
   title: 'MockUp — практика технічних співбесід',
-  heading: 'Тренуйтеся відповідати впевнено.',
   description:
     'Практика технічних співбесід під обрану вакансію — українською, у власному темпі.',
-  status: 'Тренажер готується до запуску.',
   privacy:
     'Не додавайте персональні дані до тексту вакансії чи відповідей на питання.',
   // Draft texts for T003, waiting for UI/UX approval before T007.
@@ -31,6 +29,9 @@ export const copy = {
     templatesHeading: 'Або оберіть шаблон',
     languageLabel: 'Мова співбесіди',
     languages: { uk: 'Українська', en: 'English' },
+    languageSoon: 'Англійська з’явиться пізніше',
+    templateMeta: (level: string, topics: number) =>
+      `${level} · ${topics} ${topics % 10 >= 2 && topics % 10 <= 4 && (topics % 100 < 12 || topics % 100 > 14) ? 'теми' : 'тем'}`,
     start: 'Почати співбесіду',
     analyzing: 'Аналізуємо вакансію…',
     analyzingHint: 'Зазвичай це займає кілька секунд.',
@@ -59,6 +60,8 @@ export const copy = {
     skip: 'Не знаю',
     waiting: 'Готуємо наступне питання…',
     finishedHeading: 'Співбесіду завершено',
+    finishedText:
+      'Ви відповіли на всі 6 питань. Розбір з оцінками буде на наступному кроці.',
     toReview: 'Перейти до розбору',
   },
   review: {
@@ -103,6 +106,8 @@ export const copy = {
     noMaterials: 'Матеріали для цієї теми ще не додано',
   },
   errors: {
+    network:
+      'Не вдалося з’єднатися із сервером. Перевірте з’єднання і спробуйте ще раз.',
     validation:
       'Запит має неправильний формат. Оновіть сторінку і спробуйте ще раз.',
     answerTooLong: 'Відповідь задовга. Скоротіть її до 4000 символів.',
