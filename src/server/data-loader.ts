@@ -52,6 +52,26 @@ export function loadData(root = path.join(process.cwd(), 'data')): AppData {
   if (new Set(tracks.map((t) => t.value.id)).size !== tracks.length)
     fail('duplicate track ids');
 
+  // Match normalizeTopics: ids and case-insensitive titles must resolve to one id.
+  const topicTitles = new Map<string, string>();
+  const aliases = new Map<string, string>();
+  for (const { file, value: track } of tracks) {
+    for (const topic of track.topics) {
+      const titleKey = topic.title.toLocaleLowerCase('uk');
+      const existingTitle = topicTitles.get(topic.id);
+      if (existingTitle !== undefined && existingTitle !== titleKey)
+        fail(`${file}: conflicting titles for topic ${topic.id}`);
+      topicTitles.set(topic.id, titleKey);
+
+      for (const alias of [topic.id, titleKey]) {
+        const existingId = aliases.get(alias);
+        if (existingId !== undefined && existingId !== topic.id)
+          fail(`${file}: ambiguous topic alias ${alias}`);
+        aliases.set(alias, topic.id);
+      }
+    }
+  }
+
   const topicIds = new Set(
     tracks.flatMap((t) => t.value.topics.map((topic) => topic.id)),
   );

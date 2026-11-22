@@ -59,18 +59,25 @@ export type InterviewState = z.infer<typeof interviewStateSchema>;
 const idSchema = z.string().regex(/^[a-z0-9-]+$/);
 
 export const trackTopicSchema = z.object({
-  id: idSchema,
+  id: idSchema.max(60),
   title: z.string().trim().min(1).max(60),
   studyHint: z.string().trim().min(1),
 });
 
-export const trackSchema = z.object({
-  id: idSchema,
-  title: z.string().trim().min(1),
-  level: levelSchema,
-  sampleVacancy: z.string().trim().min(300).max(600),
-  topics: z.array(trackTopicSchema).min(3).max(6),
-});
+export const trackSchema = z
+  .object({
+    id: idSchema,
+    title: z.string().trim().min(1),
+    level: levelSchema,
+    sampleVacancy: z.string().trim().min(300).max(600),
+    topics: z.array(trackTopicSchema).min(3).max(6),
+  })
+  .refine(
+    (track) =>
+      new Set(track.topics.map((topic) => topic.id)).size ===
+      track.topics.length,
+    { message: 'topic ids must be unique', path: ['topics'] },
+  );
 
 export const rubricSchema = z
   .object({
@@ -83,9 +90,9 @@ export const rubricSchema = z
           title: z.string().trim().min(1),
           weight: z.number().positive().max(1),
           descriptors: z.object({
-            1: z.string().min(1),
-            3: z.string().min(1),
-            5: z.string().min(1),
+            1: z.string().trim().min(1),
+            3: z.string().trim().min(1),
+            5: z.string().trim().min(1),
           }),
         }),
       )
@@ -105,20 +112,74 @@ export const rubricSchema = z
     },
   );
 
-export const materialsSchema = z.object({
-  topicId: idSchema,
-  items: z
-    .array(
-      z.object({
-        title: z.string().trim().min(1),
-        url: z.url({ protocol: /^https$/ }),
-        language: langSchema,
-      }),
-    )
-    .min(3)
-    .max(5),
-});
+export const materialsSchema = z
+  .object({
+    topicId: idSchema,
+    items: z
+      .array(
+        z.object({
+          title: z.string().trim().min(1),
+          url: z.url({ protocol: /^https$/ }),
+          language: langSchema,
+        }),
+      )
+      .min(3)
+      .max(5),
+  })
+  .refine(
+    (materials) =>
+      new Set(materials.items.map((item) => item.url)).size ===
+      materials.items.length,
+    { message: 'material urls must be unique', path: ['items'] },
+  );
 
 export type Track = z.infer<typeof trackSchema>;
 export type Rubric = z.infer<typeof rubricSchema>;
 export type Materials = z.infer<typeof materialsSchema>;
+
+// Review output (plan.md). questionScore and overall are computed by scoring.ts, never by the model.
+
+export const criterionScoreSchema = z.object({
+  criterionId: z.string().min(1),
+  score: z.union([
+    z.literal(1),
+    z.literal(2),
+    z.literal(3),
+    z.literal(4),
+    z.literal(5),
+  ]),
+  reason: z.string().trim().min(1),
+});
+
+export const questionReviewSchema = z.object({
+  slotIndex: z
+    .number()
+    .int()
+    .min(0)
+    .max(QUESTION_COUNT - 1),
+  scores: z.array(criterionScoreSchema).min(1),
+  strengths: z.array(z.string().trim().min(1)).max(3),
+  mistakes: z.array(z.string().trim().min(1)).max(3),
+  strongAnswer: z.string().trim().min(1),
+  questionScore: z.number().min(1).max(5),
+});
+
+export const reviewSchema = z.object({
+  overall: z.number().min(1).max(5),
+  questions: z.array(questionReviewSchema).length(QUESTION_COUNT),
+});
+
+export type CriterionScore = z.infer<typeof criterionScoreSchema>;
+export type QuestionReview = z.infer<typeof questionReviewSchema>;
+export type Review = z.infer<typeof reviewSchema>;
+
+export const planItemSchema = z.object({
+  topic: z.string().min(1).max(60), // catalog id or custom text, as in Slot.topic; reused for AC-403
+  title: z.string().min(1), // not in the original plan type: display title for the topic
+  rank: z.number().int().min(1),
+  why: z.string().min(1),
+  studyHint: z.string().min(1),
+  materials: z.array(z.object({ title: z.string(), url: z.string() })),
+});
+
+export type PlanItem = z.infer<typeof planItemSchema>;

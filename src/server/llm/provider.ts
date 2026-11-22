@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import {
+  criterionScoreSchema,
   levelSchema,
   type Lang,
   type Slot,
@@ -20,21 +21,7 @@ export const questionOutSchema = z.object({
 });
 
 export const reviewOutSchema = z.object({
-  scores: z
-    .array(
-      z.object({
-        criterionId: z.string().min(1),
-        score: z.union([
-          z.literal(1),
-          z.literal(2),
-          z.literal(3),
-          z.literal(4),
-          z.literal(5),
-        ]),
-        reason: z.string().trim().min(1),
-      }),
-    )
-    .min(1),
+  scores: z.array(criterionScoreSchema).min(1),
   strengths: z.array(z.string().trim().min(1)).max(3),
   mistakes: z.array(z.string().trim().min(1)).max(3),
   strongAnswer: z.string().trim().min(1),

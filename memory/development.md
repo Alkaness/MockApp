@@ -32,6 +32,9 @@ Latest authoritative state first. Separate current scope from historical records
 
 | Date | Decision and user instruction | Scope and affected paths | Supersedes |
 | --- | --- | --- | --- |
+| 2026-11-22 | User: "continue working; if you need to design something, first do it using the claude talk to figma mcp". Design is done in Figma (resolves the open "Figma or design in code" question for T003) | design-handoff.md, specs/001-mockup-prototype/design/, src/ui/copy.uk.ts | T003 dependency "рішення про Figma чи дизайн у коді" |
+| 2026-11-21 | Agent asked whether /api/plan (FR-012, P2) belongs in the first demo; user replied "continue working". Agent took its recommendation: plan included; 3 weakest topics plus topics below 3.0, max 5; behavioral slot excluded. Needs team confirmation at CP-001 | src/domain/plan-builder.ts, src/server/api/plan.ts | Open finding "FR-012 P2 vs T008" and "strong/weak cutoff" (provisional) |
+| 2026-11-21 | User: "i approve 002 and 005 move on to 006". T002 accepted including link review and template/rubric texts; T005 accepted; T006 authorized | tasks.md, src/server/api/, app/api/, src/domain/scoring.ts | T002 open human review |
 | 2026-11-21 | User: "choose the best decision for it" (topic mapping). Chosen: catalog ids in state, model gets the catalog and returns ids; exact id/title match on server, otherwise custom topic without materials; no fuzzy matching | plan.md, src/server/topics.ts, mock provider | Open finding "map model topic strings to canonical IDs" |
 | 2026-11-21 | User: "go on, yep write some templates for that"; agent did T002 data, leaving human link review open | data/, src/domain/schemas.ts, src/server/data-loader.ts | none |
 | 2026-11-21 | User: "go on" after T004; agent took T005 (LlmProvider, MockProvider) | src/server/llm/, tests/unit/ | none |
@@ -44,6 +47,39 @@ Latest authoritative state first. Separate current scope from historical records
 | 2026-11-18 | User asked for an SDD plan for programming the prototype, based on the team's SDD kit | memory/, specs/001-mockup-prototype/, AGENTS.md | none |
 
 ## Last handoff
+
+- 2026-11-22: T003 designed, not checked (needs team review and the real Figma
+  link). User: "continue working; if you need to design something, first do it
+  using the claude talk to figma mcp". TalkToFigma MCP registered in local Claude
+  config (bun ~/claude-talk-to-figma-mcp/dist/talk_to_figma_mcp/server.js); relay
+  `bun run socket` must run and the Figma plugin must be connected. 14 frames on
+  page «MockUp — T003 екрани» (node ids in design-handoff.md), PNGs in
+  specs/001-mockup-prototype/design/, 16 new strings in copy.uk.ts. Open design
+  questions listed in design-handoff.md. check.sh EXIT 0. Next: team approves
+  T003, then T007 (screens 1-2) is unblocked.
+
+- 2026-11-21: T006 done (checked, local evidence only, no CI run yet). All 4
+  routes; thin app/api/*/route.ts call handlers in src/server/api/ through
+  respond() (JSON parse, error mapping, no logging). callModel: per-call timeout
+  LLM_TIMEOUT_MS, one retry on schema/cross-field-invalid output or provider
+  llm_invalid, other errors become llm_unavailable. Analyze: template without
+  model; text 200-8000 after trim; normalized topics < 3 count as invalid.
+  Turn: engine decides; follow-up only if model flags answerIncomplete; client
+  resends old state after failure. Evaluate: 6 review calls, concurrency 3;
+  skipped turns still call review for strongAnswer only, scores forced to 1.
+  Plan: no model; recomputes questionScore from client review; PlanItem gained
+  `title`; why/studyHint texts from rubric descriptors via copy.plan.
+  Pulled forward from T008: scoring.ts (round 0.1; overall = mean of rounded
+  question scores) and plan-builder.ts; T008 keeps the screens. Note: with 6
+  topics, topics[5] is never asked (engine uses 4 theory + topics[4]).
+  check.sh EXIT 0, Vitest 73/73, build OK. Next: T007 needs T003 (design).
+
+- 2026-11-21: T002 hardening: schemas reject duplicate topic ids per track,
+  topic ids over 60 chars, whitespace-only descriptors and duplicate material
+  URLs; loader rejects conflicting titles for one topic id and ambiguous
+  id/title aliases (matches normalizeTopics). instrumentation.ts runs loadData()
+  at Node server startup so bad data fails fast (FR-007). check.sh EXIT 0,
+  Vitest 46/46. T002 still unchecked: human link review and team text approval.
 
 - 2026-11-21: T002 implemented, NOT checked: needs a human to open all 34 links
   (checklist in verification.md) and team approval of template/rubric texts.
@@ -103,10 +139,11 @@ Latest authoritative state first. Separate current scope from historical records
 
 ## Design findings to resolve before feature implementation
 
-- FR-012 and app/plan are P2, but T008/T009 require the preparation plan before
-  CP-001; the overall P2 boundary says after CP-002. Decide the first demo scope.
+- Provisional 2026-11-21: preparation plan is in the first demo (API done in
+  T006); team to confirm the FR-012 P2 exception at CP-001.
 - Resolved 2026-11-21: topic mapping (see plan.md, «Теми: канонічні id і власні теми»).
-- Define the strong/weak cutoff for fractional weighted scores, such as 2.5.
+- Provisional 2026-11-21 (agent, after "continue working"): plan weak cutoff is
+  < 3.0 on the topic mean; confirm at CP-001.
 - Define cross-field state invariants and the total timeout/retry budget.
 - Full AC-501 verification must cover server egress as well as browser requests;
   the scaffold smoke test checks browser traffic only.

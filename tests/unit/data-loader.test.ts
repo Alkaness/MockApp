@@ -1,7 +1,15 @@
-import { cpSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import { parse, stringify } from 'yaml';
+import type { Materials, Rubric, Track } from '@/domain/schemas';
 import { loadData } from '@/server/data-loader';
 
 const realData = path.join(process.cwd(), 'data');
@@ -45,6 +53,13 @@ describe('loadData rejects invalid data', () => {
   };
   afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
+  const editYaml = <T>(root: string, file: string, edit: (data: T) => void) => {
+    const target = path.join(root, file);
+    const data = parse(readFileSync(target, 'utf8')) as T;
+    edit(data);
+    writeFileSync(target, stringify(data));
+  };
+
   const rubricWithWeights = (a: number, b: number, c: number) =>
     ['correctness', 'completeness', 'clarity']
       .map(
@@ -71,9 +86,12 @@ describe('loadData rejects invalid data', () => {
       'materials for an unknown topic',
       'materials/rust.yaml',
       'topicId: rust\nitems:\n' +
-        '  - { title: A, url: "https://example.com", language: en }\n'.repeat(
-          3,
-        ),
+        [1, 2, 3]
+          .map(
+            (n) =>
+              `  - { title: A, url: "https://example.com/${n}", language: en }\n`,
+          )
+          .join(''),
       /unknown topic rust/,
     ],
     [
@@ -88,6 +106,60 @@ describe('loadData rejects invalid data', () => {
     const root = copy();
     writeFileSync(path.join(root, file), content);
     expect(() => loadData(root)).toThrow(error);
+  });
+
+  it('rejects repeated topic ids within a template', () => {
+    const root = copy();
+    editYaml<Track>(root, 'tracks/qa.yaml', (track) => {
+      track.topics.push({ ...track.topics[0] });
+    });
+    expect(() => loadData(root)).toThrow(/topic ids must be unique/);
+  });
+
+  it('rejects a topic id that cannot fit the interview state', () => {
+    const root = copy();
+    editYaml<Track>(root, 'tracks/qa.yaml', (track) => {
+      track.topics.push({ ...track.topics[0], id: 'a'.repeat(61) });
+    });
+    expect(() => loadData(root)).toThrow(/tracks\/qa\.yaml/);
+  });
+
+  it('rejects conflicting titles for a shared topic id', () => {
+    const root = copy();
+    editYaml<Track>(root, 'tracks/qa.yaml', (track) => {
+      track.topics.find((topic) => topic.id === 'http-rest')!.title =
+        'Інша назва';
+    });
+    expect(() => loadData(root)).toThrow(
+      /conflicting titles for topic http-rest/,
+    );
+  });
+
+  it.each([' ОСНОВИ PYTHON ', 'PYTHON-CORE'])(
+    'rejects an ambiguous title alias: %s',
+    (title) => {
+      const root = copy();
+      editYaml<Track>(root, 'tracks/qa.yaml', (track) => {
+        track.topics[0].title = title;
+      });
+      expect(() => loadData(root)).toThrow(/ambiguous topic alias/);
+    },
+  );
+
+  it('rejects repeated material URLs instead of counting them as separate resources', () => {
+    const root = copy();
+    editYaml<Materials>(root, 'materials/git.yaml', (materials) => {
+      materials.items[1].url = materials.items[0].url;
+    });
+    expect(() => loadData(root)).toThrow(/material urls must be unique/);
+  });
+
+  it('rejects rubric descriptors containing only whitespace', () => {
+    const root = copy();
+    editYaml<Rubric>(root, 'rubric/default.yaml', (rubric) => {
+      rubric.criteria[0].descriptors[3] = '   ';
+    });
+    expect(() => loadData(root)).toThrow(/rubric\/default\.yaml/);
   });
 
   it('accepts weights that sum to 1 despite float rounding', () => {
