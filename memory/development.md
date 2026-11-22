@@ -50,6 +50,11 @@ Latest authoritative state first. Separate current scope from historical records
 
 ## Last handoff
 
+- 2026-11-22: Logo. User: the blue square is too plain. 3 variants drawn in
+  Figma (frame 621:1011, PNG design/logo-variants.png); user chose B «Монограма».
+  Logo component in ui.tsx and app/icon.svg (favicon). check.sh EXIT 0.
+  T009 paused mid-way at the user's request (npm run demo smoke run not done yet).
+
 - 2026-11-22: T008 implemented (user: "continue on working"). Screens 3-4 in
   src/ui/components/results.tsx, wired into interview-flow.tsx as stages review
   and plan; app/page.tsx also passes rubric criteria {id, title}. Review and plan

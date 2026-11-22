@@ -91,11 +91,39 @@ export function InfoNote({ children }: { children: ReactNode }) {
   );
 }
 
+/** Logo variant B «Монограма» (Figma node 621:1046); same artwork as app/icon.svg. */
+function Logo() {
+  return (
+    <svg viewBox="0 0 40 40" className="size-7" aria-hidden>
+      <path
+        d="M12 4h16a8 8 0 0 1 8 8v10a8 8 0 0 1-8 8H17l-7 6v-6.6A8 8 0 0 1 4 22V12a8 8 0 0 1 8-8z"
+        className="fill-primary"
+      />
+      <path
+        d="M12 22.5V12.5l8 7 8-7v10"
+        fill="none"
+        stroke="#fff"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle
+        cx="33.5"
+        cy="6.5"
+        r="5"
+        fill="#f2a93b"
+        stroke="#fff"
+        strokeWidth="2.5"
+      />
+    </svg>
+  );
+}
+
 export function Header({ step }: { step: 1 | 2 | 3 | 4 }) {
   return (
     <header className="flex items-center justify-between gap-4 border-b border-line bg-surface px-4 py-3.5 sm:px-10 sm:py-[18px]">
       <div className="flex items-center gap-2.5">
-        <span className="size-6 rounded-md bg-primary" aria-hidden />
+        <Logo />
         <span className="text-lg font-bold">{copy.brand}</span>
       </div>
       <p className="text-[13px] font-medium text-muted sm:hidden">
