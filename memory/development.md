@@ -61,7 +61,7 @@ Latest authoritative state first. Separate current scope from historical records
   Gotcha: `next dev` appends a Next.js block to AGENTS.md; revert it, do not commit.
   Deviation: no UA/EN material badges or plan score badge (PlanItem has neither).
   check.sh EXIT 0 (Vitest 73/73, Playwright 8/8). CI for T003-T007 green:
-  run 45047426025. Next: T009 (e2e C1-C4 polish, `npm run demo`), then CP-001.
+  run 45047426025; T008 CI green: run 45048231326, T008 checked. Next: T009 (e2e C1-C4 polish, `npm run demo`), then CP-001.
 
 - 2026-11-22: User approved T003 and T007 and gave the Figma link
   (design-handoff.md); both checked. User allowed pushing to the private remote.
