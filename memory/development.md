@@ -50,6 +50,16 @@ Latest authoritative state first. Separate current scope from historical records
 
 ## Last handoff
 
+- 2026-11-22: T009 implemented, NOT checked: needs a person to time a manual C1-C4
+  run (AC-503, at most 5 min). Server network guard for e2e: tests/e2e/support/
+  net-guard.mjs preloaded into `next start` only, net-teardown.ts fails the run on
+  any non-loopback TCP connection. Gotcha: `next build` contacts registry.npmjs.org
+  for Next security advisories (experimental.agentUpgrade, default `security`);
+  left enabled, it degrades to a warning offline. `npm run demo` verified on
+  127.0.0.1:3000 without a key. Note: port 3000 was already occupied by an unknown
+  process before the demo run; the agent's smoke script killed it by mistake.
+  Next: manual timed run, then CP-001 (screenshots of 4 screens, team confirmation).
+
 - 2026-11-22: Logo. User: the blue square is too plain. 3 variants drawn in
   Figma (frame 621:1011, PNG design/logo-variants.png); user chose B «Монограма».
   Logo component in ui.tsx and app/icon.svg (favicon). check.sh EXIT 0.

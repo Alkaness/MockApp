@@ -82,6 +82,7 @@
   Залежності: T008.
   Завершення: Playwright-тест проходить; ручний прогін займає не більше 5 хвилин.
   Перевірка: `sh scripts/check.sh` і CI. Докази: verification.md.
+  Стан 22.11.2026: С1-С4 у демо-режимі покрито Playwright (`tests/e2e/review-plan.spec.ts`, разом з `interview.spec.ts` 8 тестів). Браузер: усі запити поза застосунком блокуються і валять тест (`fixtures.ts`). Сервер: `next start` в e2e запускається з `tests/e2e/support/net-guard.mjs` (NODE_OPTIONS --import), кожне TCP-з'єднання не на loopback записується, `net-teardown.ts` валить прогін; охоронця перевірено засіяним записом (exit 1). Перший прогін знайшов з'єднання `next build` з registry.npmjs.org (перевірка security-advisories Next 16), тому охоронець стоїть лише на `next start`; деталі в verification.md. `npm run demo` без ключа: збірка і сервер на 127.0.0.1:3000, `/` 200. README оновлено. `sh scripts/check.sh` код 0 (Vitest 73/73, Playwright 8/8). Не зроблено: ручний прогін С1-С4 людиною з таймером (AC-503, ≤ 5 хв), тому задача не відмічена.
 
 ## Контрольна точка CP-001
 
