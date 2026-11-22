@@ -32,6 +32,7 @@ Latest authoritative state first. Separate current scope from historical records
 
 | Date | Decision and user instruction | Scope and affected paths | Supersedes |
 | --- | --- | --- | --- |
+| 2026-11-22 | User: "не важливо, це ми потім перевіримо": manual timed C1-C4 run (AC-503) deferred to the team; the process killed on port 3000 needs no action | T009 stays unchecked until the timed run | none |
 | 2026-11-22 | User: "approve" T003 and T007 (including the manual keyboard pass) and "yes you may" push to the private repo; Figma link https://www.figma.com/design/Q3UOBPMI3ZvpkXZrjP3MRd/Figma-basics?node-id=621-10 | tasks.md, design-handoff.md, remote main | Open T003/T007 reviews |
 | 2026-11-22 | User: "continue on working and also yes you can make commits on your own". Agent commits locally per task; agent took T007 on the provisional T003 design | Git history, app/, src/ui/, tests/e2e/ | none |
 | 2026-11-22 | User: "continue working; if you need to design something, first do it using the claude talk to figma mcp". Design is done in Figma (resolves the open "Figma or design in code" question for T003) | design-handoff.md, specs/001-mockup-prototype/design/, src/ui/copy.uk.ts | T003 dependency "рішення про Figma чи дизайн у коді" |
