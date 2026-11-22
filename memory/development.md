@@ -32,6 +32,7 @@ Latest authoritative state first. Separate current scope from historical records
 
 | Date | Decision and user instruction | Scope and affected paths | Supersedes |
 | --- | --- | --- | --- |
+| 2026-11-22 | User: "approve" T003 and T007 (including the manual keyboard pass) and "yes you may" push to the private repo; Figma link https://www.figma.com/design/Q3UOBPMI3ZvpkXZrjP3MRd/Figma-basics?node-id=621-10 | tasks.md, design-handoff.md, remote main | Open T003/T007 reviews |
 | 2026-11-22 | User: "continue on working and also yes you can make commits on your own". Agent commits locally per task; agent took T007 on the provisional T003 design | Git history, app/, src/ui/, tests/e2e/ | none |
 | 2026-11-22 | User: "continue working; if you need to design something, first do it using the claude talk to figma mcp". Design is done in Figma (resolves the open "Figma or design in code" question for T003) | design-handoff.md, specs/001-mockup-prototype/design/, src/ui/copy.uk.ts | T003 dependency "рішення про Figma чи дизайн у коді" |
 | 2026-11-21 | Agent asked whether /api/plan (FR-012, P2) belongs in the first demo; user replied "continue working". Agent took its recommendation: plan included; 3 weakest topics plus topics below 3.0, max 5; behavioral slot excluded. Needs team confirmation at CP-001 | src/domain/plan-builder.ts, src/server/api/plan.ts | Open finding "FR-012 P2 vs T008" and "strong/weak cutoff" (provisional) |
@@ -48,6 +49,10 @@ Latest authoritative state first. Separate current scope from historical records
 | 2026-11-18 | User asked for an SDD plan for programming the prototype, based on the team's SDD kit | memory/, specs/001-mockup-prototype/, AGENTS.md | none |
 
 ## Last handoff
+
+- 2026-11-22: User approved T003 and T007 and gave the Figma link
+  (design-handoff.md); both checked. User allowed pushing to the private remote.
+  Next: T008 (screens 3 and 4).
 
 - 2026-11-22: T007 implemented, not checked (needs a manual keyboard pass by a
   person and T003 approval). User: "continue on working and also yes you can make
