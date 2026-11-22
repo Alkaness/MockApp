@@ -90,7 +90,7 @@ describe('buildPlan (AC-401, AC-402)', () => {
     const plan = buildPlan(three, r, rubric, info);
     expect(plan[0]).toMatchObject({
       topic: 'a',
-      why: expect.stringContaining('3 з 5'),
+      why: expect.stringContaining('3,0 з 5'),
     });
     const clarity = rubric.criteria.find((c) => c.id === 'clarity')!;
     const b = plan.find((p) => p.topic === 'b')!;

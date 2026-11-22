@@ -14,5 +14,12 @@ export default function HomePage() {
       t.topics.map((topic) => [topic.id, topic.title]),
     ),
   );
-  return <InterviewFlow tracks={tracks} topicTitles={topicTitles} />;
+  const criteria = data.rubric.criteria.map(({ id, title }) => ({ id, title }));
+  return (
+    <InterviewFlow
+      tracks={tracks}
+      topicTitles={topicTitles}
+      criteria={criteria}
+    />
+  );
 }

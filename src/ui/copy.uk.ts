@@ -1,4 +1,8 @@
+/** Ukrainian decimal comma, one digit: 3.2 -> «3,2». */
+const score1 = (n: number) => n.toFixed(1).replace('.', ',');
+
 export const copy = {
+  score: score1,
   brand: 'MockUp',
   title: 'MockUp — практика технічних співбесід',
   description:
@@ -73,7 +77,10 @@ export const copy = {
     overallHint: 'Середнє за 6 питаннями. Пропущене питання рахується як 1.',
     showDetails: 'Показати відповідь і пояснення',
     showStrongAnswer: 'Показати приклад сильної відповіді',
-    overall: (score: number) => `${score} з 5`,
+    overall: (score: number) => `${score1(score)} з 5`,
+    criterionScore: (score: number) => `${score} / 5`,
+    hideDetails: 'Сховати відповідь і пояснення',
+    hideStrongAnswer: 'Сховати приклад сильної відповіді',
     overallLabel: 'Загальна оцінка',
     disclaimer: 'Оцінка тренажера, а не прогноз результату реальної співбесіди',
     question: 'Питання',
@@ -100,10 +107,11 @@ export const copy = {
     materialsLabel: 'Матеріали',
     again: 'Пройти ще одну співбесіду з цих тем',
     why: (score: number, criterion: string, descriptor: string) =>
-      `Середній бал з теми: ${score} з 5. Найслабше місце — ${criterion.toLocaleLowerCase('uk')}: ${descriptor.toLocaleLowerCase('uk')}.`,
+      `Середній бал з теми: ${score1(score)} з 5. Найслабше місце — ${criterion.toLocaleLowerCase('uk')}: ${descriptor.toLocaleLowerCase('uk')}.`,
     customStudyHint: (criterion: string, target: string) =>
       `Попрацюйте над критерієм «${criterion}». Мета: ${target.toLocaleLowerCase('uk')}.`,
     noMaterials: 'Матеріали для цієї теми ще не додано',
+    loading: 'Складаємо план…',
   },
   errors: {
     network:

@@ -7,6 +7,8 @@ import {
   type InterviewState,
   type Lang,
   type Level,
+  type PlanItem,
+  type Review,
   type VacancyAnalysis,
 } from '@/domain/schemas';
 import { postJson } from '@/ui/api-client';
@@ -19,8 +21,13 @@ import {
   InfoNote,
   Spinner,
 } from '@/ui/components/ui';
+import {
+  PlanScreen,
+  ReviewScreen,
+  type Criterion,
+} from '@/ui/components/results';
 
-// Screens 1 and 2 (T007). Interview state lives only in this component (plan.md: state in the browser).
+// Screens 1-4 (T007, T008). Interview state lives only in this component (plan.md: state in the browser).
 
 export type TrackOption = {
   id: string;
@@ -45,14 +52,25 @@ const fieldClass =
 export function InterviewFlow({
   tracks,
   topicTitles,
+  criteria,
 }: {
   tracks: TrackOption[];
   topicTitles: Record<string, string>;
+  criteria: Criterion[];
 }) {
   const [analysis, setAnalysis] = useState<VacancyAnalysis | null>(null);
-  const [stage, setStage] = useState<'vacancy' | 'confirm' | 'interview'>(
-    'vacancy',
-  );
+  const [stage, setStage] = useState<
+    'vacancy' | 'confirm' | 'interview' | 'review' | 'plan'
+  >('vacancy');
+  const [finished, setFinished] = useState<InterviewState | null>(null);
+  const [review, setReview] = useState<Review | null>(null);
+  const [plan, setPlan] = useState<PlanItem[] | null>(null);
+  // Remounts the interview for «Пройти ще одну співбесіду».
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [stage]);
   // Kept across stages so «Змінити» returns to the same text (AC-104: text is never lost).
   const [vacancy, setVacancy] = useState({
     text: '',
@@ -66,7 +84,19 @@ export function InterviewFlow({
 
   return (
     <div className="min-h-screen">
-      <Header step={stage === 'interview' ? 2 : 1} />
+      <Header
+        step={
+          (
+            {
+              vacancy: 1,
+              confirm: 1,
+              interview: 2,
+              review: 3,
+              plan: 4,
+            } as const
+          )[stage]
+        }
+      />
       <main className="mx-auto flex w-full max-w-[760px] flex-col gap-5 px-4 pt-6 pb-10 sm:gap-7 sm:px-0 sm:pt-12 sm:pb-16">
         {stage === 'vacancy' && (
           <VacancyScreen
@@ -93,12 +123,44 @@ export function InterviewFlow({
         )}
         {stage === 'interview' && analysis && (
           <InterviewScreen
+            key={attempt}
             initial={startInterview(analysis)}
             trackTitle={
               tracks.find((t) => t.id === analysis.trackId)?.title ??
               copy.vacancy.customTrack
             }
             topicTitle={topicTitle}
+            onReview={(state) => {
+              setFinished(state);
+              setReview(null);
+              setPlan(null);
+              setStage('review');
+            }}
+          />
+        )}
+        {stage === 'review' && finished && (
+          <ReviewScreen
+            state={finished}
+            review={review}
+            criteria={criteria}
+            topicTitle={topicTitle}
+            onReview={setReview}
+            onPlan={() => setStage('plan')}
+          />
+        )}
+        {stage === 'plan' && finished && review && (
+          <PlanScreen
+            state={finished}
+            review={review}
+            plan={plan}
+            isCustom={(topic) => !(topic in topicTitles)}
+            onPlan={setPlan}
+            onAgain={(topics) => {
+              setAnalysis({ ...finished.analysis, topics });
+              setAttempt(attempt + 1);
+              setStage('interview');
+            }}
+            onBack={() => setStage('review')}
           />
         )}
       </main>
@@ -338,10 +400,12 @@ function InterviewScreen({
   initial,
   trackTitle,
   topicTitle,
+  onReview,
 }: {
   initial: InterviewState;
   trackTitle: string;
   topicTitle: (topic: string) => string;
+  onReview: (state: InterviewState) => void;
 }) {
   const [state, setState] = useState(initial);
   const [next, setNext] = useState<Next | null>(null);
@@ -436,8 +500,9 @@ function InterviewScreen({
           </h1>
           <p className="text-muted">{copy.interview.finishedText}</p>
           <div>
-            {/* shortcut: review screen arrives in T008, which wires this button */}
-            <Button disabled>{copy.interview.toReview}</Button>
+            <Button onClick={() => onReview(state)}>
+              {copy.interview.toReview}
+            </Button>
           </div>
         </section>
       ) : (

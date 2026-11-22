@@ -50,6 +50,19 @@ Latest authoritative state first. Separate current scope from historical records
 
 ## Last handoff
 
+- 2026-11-22: T008 implemented (user: "continue on working"). Screens 3-4 in
+  src/ui/components/results.tsx, wired into interview-flow.tsx as stages review
+  and plan; app/page.tsx also passes rubric criteria {id, title}. Review and plan
+  are fetched once and cached in InterviewFlow state, so «Переглянути розбір»
+  does not re-evaluate. «Пройти ще одну співбесіду» restarts with the plan topics
+  (3-5, valid for the analysis schema). Scores use a decimal comma (copy.score).
+  Gotcha: a concise-arrow useEffect returning window.scrollTo(...) crashed React
+  in the Playwright build ("i is not a function"); keep effect bodies in braces.
+  Gotcha: `next dev` appends a Next.js block to AGENTS.md; revert it, do not commit.
+  Deviation: no UA/EN material badges or plan score badge (PlanItem has neither).
+  check.sh EXIT 0 (Vitest 73/73, Playwright 8/8). CI for T003-T007 green:
+  run 45047426025. Next: T009 (e2e C1-C4 polish, `npm run demo`), then CP-001.
+
 - 2026-11-22: User approved T003 and T007 and gave the Figma link
   (design-handoff.md); both checked. User allowed pushing to the private remote.
   Next: T008 (screens 3 and 4).
