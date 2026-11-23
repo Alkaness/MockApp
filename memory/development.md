@@ -51,6 +51,13 @@ Latest authoritative state first. Separate current scope from historical records
 
 ## Last handoff
 
+- 2026-11-23: CP-001 evidence prepared, checkpoint NOT passed. 10 screenshots
+  (5 views x 1280/375 px) from the live mock app in specs/001-mockup-prototype/cp-001/,
+  taken with a one-off Playwright script (not committed): no horizontal scroll, no
+  requests outside 127.0.0.1. Mock scores every answer 3/5, so review cards look
+  uniform. Waiting for the team: CP-001 confirmation, AI provider and budget
+  (blocks T010), confirm provisional plan decisions, timed manual run (T009).
+
 - 2026-11-22: T009 implemented, NOT checked: needs a person to time a manual C1-C4
   run (AC-503, at most 5 min). Server network guard for e2e: tests/e2e/support/
   net-guard.mjs preloaded into `next start` only, net-teardown.ts fails the run on
