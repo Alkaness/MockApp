@@ -21,7 +21,7 @@ function stubProvider(
   override: (call: LlmCall, n: number) => unknown = () => undefined,
 ) {
   let n = 0;
-  const generate = vi.fn(async (call: LlmCall) => {
+  const generate = vi.fn<LlmProvider['generate']>(async (call) => {
     const replaced = await override(call, ++n);
     return replaced === undefined ? mock.generate(call) : replaced;
   });
@@ -374,6 +374,27 @@ describe('POST /api/interview/evaluate', () => {
     expect(json).toEqual({
       error: { code: 'llm_invalid', message: copy.errors.llm_invalid },
     });
+  });
+
+  it('gives reviews the long budget so they can wait out rate limits, turns keep the 20 s one', async () => {
+    const state = await finishedState(false);
+    const { deps, generate } = stubProvider();
+    const before = Date.now();
+    await post(
+      evaluateInterview,
+      { state },
+      { ...deps, timeoutMs: 20_000, reviewBudgetMs: 180_000 },
+    );
+    for (const [, deadline] of generate.mock.calls)
+      expect(deadline! - before).toBeGreaterThan(170_000);
+
+    generate.mockClear();
+    await post(
+      interviewTurn,
+      { state: startInterview(state.analysis) },
+      { ...deps, timeoutMs: 20_000, reviewBudgetMs: 180_000 },
+    );
+    expect(generate.mock.calls[0][1]! - before).toBeLessThanOrEqual(21_000);
   });
 });
 

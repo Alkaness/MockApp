@@ -56,8 +56,8 @@ export const llmOutSchemas = {
 } as const;
 
 export interface LlmProvider {
-  /** Returns raw model JSON; validate with llmOutSchemas[call.kind]. */
-  generate(call: LlmCall): Promise<unknown>;
+  /** Returns raw model JSON; validate with llmOutSchemas[call.kind]. `deadline` is epoch ms for the whole call. */
+  generate(call: LlmCall, deadline?: number): Promise<unknown>;
 }
 
 export type LlmErrorCode = 'llm_timeout' | 'llm_invalid' | 'llm_unavailable';

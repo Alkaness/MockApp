@@ -98,6 +98,38 @@ describe('OpenAiCompatibleProvider', () => {
     );
   });
 
+  it('waits out a 429 for retry-after and repeats the request', async () => {
+    const fetchFn = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(
+        new Response('limit', {
+          status: 429,
+          headers: { 'retry-after': '0.02' },
+        }),
+      )
+      .mockResolvedValueOnce(completion('{"ok":true}'));
+    await expect(
+      provider(fetchFn).generate(call, Date.now() + 5_000),
+    ).resolves.toEqual({ ok: true });
+    expect(fetchFn).toHaveBeenCalledTimes(2);
+  });
+
+  it('gives up at once with llm_unavailable when the wait would pass the deadline', async () => {
+    const fetchFn = vi.fn<typeof fetch>(
+      async () =>
+        new Response('limit', {
+          status: 429,
+          headers: { 'retry-after': '30' },
+        }),
+    );
+    const started = Date.now();
+    expect(
+      await codeOf(provider(fetchFn).generate(call, Date.now() + 1_000)),
+    ).toBe('llm_unavailable');
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+    expect(Date.now() - started).toBeLessThan(500);
+  });
+
   it('does not log the request or the model output', async () => {
     const spies = (['log', 'info', 'warn', 'error', 'debug'] as const).map(
       (m) => vi.spyOn(console, m).mockImplementation(() => {}),

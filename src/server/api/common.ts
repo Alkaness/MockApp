@@ -18,7 +18,12 @@ export type Deps = {
   data: AppData;
   provider: () => LlmProvider;
   timeoutMs: number;
+  /** Review calls may wait out provider rate limits (decision 2026-11-23, option A). */
+  reviewBudgetMs?: number;
 };
+
+// Free Groq tier: 8000 tokens/min against ~11k tokens for 6 reviews, so one review may wait about a minute.
+const REVIEW_BUDGET_MS = 180_000;
 
 let cached: Deps | undefined;
 
@@ -30,6 +35,7 @@ export function getDeps(): Deps {
       data,
       provider: () => createProvider(env, data),
       timeoutMs: env.LLM_TIMEOUT_MS,
+      reviewBudgetMs: REVIEW_BUDGET_MS,
     };
   }
   return cached;
@@ -103,11 +109,18 @@ export async function callModel<K extends LlmCall['kind'], T = Out<K>>(
   accept: (out: Out<K>) => T | undefined = (out) => out as T,
 ): Promise<T> {
   const provider = deps.provider();
+  const budget =
+    call.kind === 'review'
+      ? (deps.reviewBudgetMs ?? deps.timeoutMs)
+      : deps.timeoutMs;
   const schema = llmOutSchemas[call.kind] as unknown as z.ZodType<Out<K>>;
   for (let attempt = 0; attempt < 2; attempt++) {
     let raw: unknown;
     try {
-      raw = await withTimeout(provider.generate(call), deps.timeoutMs);
+      raw = await withTimeout(
+        provider.generate(call, Date.now() + budget),
+        budget,
+      );
     } catch (error) {
       if (error instanceof LlmError && error.code === 'llm_invalid') continue;
       if (error instanceof LlmError) throw error;

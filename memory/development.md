@@ -32,6 +32,7 @@ Latest authoritative state first. Separate current scope from historical records
 
 | Date | Decision and user instruction | Scope and affected paths | Supersedes |
 | --- | --- | --- | --- |
+| 2026-11-23 | User: "choose option a" for the Groq free-tier rate limit: provider waits on 429 retry-after within the call budget; reviews get 180 s, interview calls keep 20 s; review hint says up to 3 minutes | src/server/llm/openai-compatible.ts, src/server/api/common.ts, src/ui/copy.uk.ts, plan.md | Options B (reasoning_effort) and C (paid tier) |
 | 2026-11-23 | Agent raised LLM_MAX_TOKENS default 800 -> 1500: gpt-oss-120b reviews were cut off (300-600 reasoning tokens + ~450 visible) | plan.md, .env.example, src/server/environment.ts | plan value 800 |
 | 2026-11-23 | User chose Groq (OpenAI-compatible, base URL https://api.groq.com/openai/v1), model openai/gpt-oss-120b, budget "Free tier only, 0 UAH"; user put the key in chat and allowed the agent to write it to .env (agent advised rotating it) | .env (ignored), T010-T013 | Explicit hold "no paid AI API usage until provider and budget are chosen" |
 | 2026-11-23 | User: "i approve, continue" after the CP-001 report: CP-001 approved, provisional decisions confirmed (plan in first demo, weak topic < 3.0), push of c329afb approved. Agent took T010 code with a stubbed HTTP client; no provider, budget or paid call chosen | tasks.md, src/server/llm/, remote main | Provisional FR-012 and weak-cutoff findings |
@@ -56,10 +57,10 @@ Latest authoritative state first. Separate current scope from historical records
 
 - 2026-11-23: T011 implemented, NOT checked: needs 2 real vacancy texts (agent
   wrote Java and Data Analyst ones) and team (CEO) review of prompt texts.
-  5 real Groq sessions passed schemas (details in verification.md). Blocker for
-  real mode on the free tier: evaluate needs ~11k tokens at once, Groq free limit
-  is 8000 tokens/min, so the app returns 503. Options for the team: honor 429
-  retry-after with a longer evaluate budget, lower reasoning_effort, or a paid tier.
+  5 real Groq sessions passed schemas (details in verification.md). Free-tier
+  limit (8000 tokens/min vs ~11k per review) solved with option A: provider waits
+  on 429 retry-after within the budget (20 s turns, 180 s per review); app-path
+  run: review took 91 s.
   Harness script stayed in the session scratchpad (not committed).
 
 - 2026-11-23: T010 done. Manual call with the Groq key passed (provider class,

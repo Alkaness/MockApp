@@ -13,6 +13,8 @@ export type OpenAiCompatibleConfig = {
   timeoutMs: number;
 };
 
+const RATE_LIMIT_FALLBACK_S = 2;
+
 export class OpenAiCompatibleProvider implements LlmProvider {
   constructor(
     private readonly config: OpenAiCompatibleConfig,
@@ -20,28 +22,47 @@ export class OpenAiCompatibleProvider implements LlmProvider {
     private readonly fetchFn: typeof fetch = fetch,
   ) {}
 
-  async generate(call: LlmCall): Promise<unknown> {
+  private post(call: LlmCall, deadline: number) {
     const { baseUrl, apiKey, model, maxTokens, timeoutMs } = this.config;
+    return this.fetchFn(`${baseUrl.replace(/\/+$/, '')}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model,
+        messages: this.toMessages(call),
+        temperature: 0.2,
+        max_tokens: maxTokens,
+        response_format: { type: 'json_object' },
+      }),
+      signal: AbortSignal.timeout(
+        Math.max(1, Math.min(timeoutMs, deadline - Date.now())),
+      ),
+    });
+  }
+
+  /** `deadline` (epoch ms) bounds the whole call, including waits on rate limits. */
+  async generate(
+    call: LlmCall,
+    deadline = Date.now() + this.config.timeoutMs,
+  ): Promise<unknown> {
+    const { timeoutMs } = this.config;
     let content: unknown;
     try {
-      const response = await this.fetchFn(
-        `${baseUrl.replace(/\/+$/, '')}/chat/completions`,
-        {
-          method: 'POST',
-          headers: {
-            'content-type': 'application/json',
-            authorization: `Bearer ${apiKey}`,
-          },
-          body: JSON.stringify({
-            model,
-            messages: this.toMessages(call),
-            temperature: 0.2,
-            max_tokens: maxTokens,
-            response_format: { type: 'json_object' },
-          }),
-          signal: AbortSignal.timeout(timeoutMs),
-        },
-      );
+      let response = await this.post(call, deadline);
+      // Free tiers answer 429 with retry-after: wait and repeat while the deadline allows (decision 2026-11-23, option A).
+      while (response.status === 429) {
+        await response.body?.cancel();
+        const waitMs =
+          (Number(response.headers.get('retry-after')) ||
+            RATE_LIMIT_FALLBACK_S) * 1000;
+        if (Date.now() + waitMs >= deadline)
+          throw new LlmError('llm_unavailable', 'provider rate limit');
+        await new Promise((resolve) => setTimeout(resolve, waitMs));
+        response = await this.post(call, deadline);
+      }
       if (!response.ok) {
         // Groq answers 400 json_validate_failed when the model broke JSON mode: invalid output, so the caller retries.
         const error = (await response.json().catch(() => undefined)) as
