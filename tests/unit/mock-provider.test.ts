@@ -164,7 +164,7 @@ describe('createProvider', () => {
     expect(createProvider(parseEnvironment({}))).toBeInstanceOf(MockProvider);
   });
 
-  it('refuses the real provider until it is implemented', () => {
+  it('refuses the real provider without a key, URL or model', () => {
     expect(() =>
       createProvider(parseEnvironment({ LLM_PROVIDER: 'openai-compatible' })),
     ).toThrow(LlmError);

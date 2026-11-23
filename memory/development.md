@@ -52,6 +52,13 @@ Latest authoritative state first. Separate current scope from historical records
 
 ## Last handoff
 
+- 2026-11-23: T010 implemented, NOT checked: needs the team to choose a provider
+  and budget, then one manual call with a key in .env. OpenAiCompatibleProvider
+  (src/server/llm/openai-compatible.ts) takes toMessages and fetch by injection;
+  src/server/prompts/index.ts is a placeholder (sends the LlmCall as JSON) that
+  T011 replaces. No token usage is returned yet; T012 needs it for cost. check.sh
+  EXIT 0, Vitest 86/86, Playwright 8/8.
+
 - 2026-11-23: CP-001 evidence prepared, checkpoint NOT passed. 10 screenshots
   (5 views x 1280/375 px) from the live mock app in specs/001-mockup-prototype/cp-001/,
   taken with a one-off Playwright script (not committed): no horizontal scroll, no
@@ -193,10 +200,10 @@ Latest authoritative state first. Separate current scope from historical records
 ## Design findings to resolve before feature implementation
 
 - Confirmed 2026-11-23 (CP-001): preparation plan is in the first demo (API done in
-  T006); team to confirm the FR-012 P2 exception at CP-001.
+  T006).
 - Resolved 2026-11-21: topic mapping (see plan.md, «Теми: канонічні id і власні теми»).
 - Confirmed 2026-11-23 (CP-001): plan weak cutoff is
-  < 3.0 on the topic mean; confirm at CP-001.
+  < 3.0 on the topic mean.
 - Define cross-field state invariants and the total timeout/retry budget.
 - Full AC-501 verification must cover server egress as well as browser requests;
   the scaffold smoke test checks browser traffic only.

@@ -145,7 +145,7 @@ describe('POST /api/vacancy/analyze', () => {
     });
   });
 
-  it('maps a provider crash and an unimplemented provider to 503', async () => {
+  it('maps a provider crash and a real provider without a key to 503', async () => {
     const crash = stubProvider(() => {
       throw new Error('socket hang up');
     });
