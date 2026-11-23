@@ -21,7 +21,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "check": "sh scripts/check.sh"
+    "check": "sh scripts/check.sh",
+    "e1": "vitest run --config scripts/e1/vitest.config.ts --root ."
   },
   "dependencies": {
     "next": "16.4.6",

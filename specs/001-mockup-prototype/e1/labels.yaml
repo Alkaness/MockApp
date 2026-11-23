@@ -1,0 +1,27 @@
+# E1 (T013) reference labels. Fill BEFORE running the trainer (evaluation.md).
+# a: CTO, b: second team member with development experience. Each labels
+# independently from answers.yaml only, without seeing the other's labels or any
+# trainer scores. Values: strong | weak.
+# agreed: strong | weak after discussing disagreements, or excluded if the answer
+# stays disputed (excluded answers are counted separately).
+# Names of labelers are not needed; roles are enough.
+e1-01: { a: null, b: null, agreed: null }
+e1-02: { a: null, b: null, agreed: null }
+e1-03: { a: null, b: null, agreed: null }
+e1-04: { a: null, b: null, agreed: null }
+e1-05: { a: null, b: null, agreed: null }
+e1-06: { a: null, b: null, agreed: null }
+e1-07: { a: null, b: null, agreed: null }
+e1-08: { a: null, b: null, agreed: null }
+e1-09: { a: null, b: null, agreed: null }
+e1-10: { a: null, b: null, agreed: null }
+e1-11: { a: null, b: null, agreed: null }
+e1-12: { a: null, b: null, agreed: null }
+e1-13: { a: null, b: null, agreed: null }
+e1-14: { a: null, b: null, agreed: null }
+e1-15: { a: null, b: null, agreed: null }
+e1-16: { a: null, b: null, agreed: null }
+e1-17: { a: null, b: null, agreed: null }
+e1-18: { a: null, b: null, agreed: null }
+e1-19: { a: null, b: null, agreed: null }
+e1-20: { a: null, b: null, agreed: null }

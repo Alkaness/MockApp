@@ -32,6 +32,7 @@ Latest authoritative state first. Separate current scope from historical records
 
 | Date | Decision and user instruction | Scope and affected paths | Supersedes |
 | --- | --- | --- | --- |
+| 2026-11-23 | User chose "Agent prepares, team labels" for T013: agent writes the 20 E1 answers (protocol said the team writes them); CTO and a second developer label blind; agent runs `npm run e1` after labels are committed | specs/001-mockup-prototype/e1/, scripts/e1/, evaluation.md | evaluation.md "Відповіді пише команда" |
 | 2026-11-23 | User: "make t011 checked": T011 closed; agent-written Java and Data Analyst vacancies count as the 2 real ones; prompts v2 accepted without CEO text review | specs/001-mockup-prototype/tasks.md | Wait for real vacancies and CEO review |
 | 2026-11-23 | User: "choose option a" for the Groq free-tier rate limit: provider waits on 429 retry-after within the call budget; reviews get 180 s, interview calls keep 20 s; review hint says up to 3 minutes | src/server/llm/openai-compatible.ts, src/server/api/common.ts, src/ui/copy.uk.ts, plan.md | Options B (reasoning_effort) and C (paid tier) |
 | 2026-11-23 | Agent raised LLM_MAX_TOKENS default 800 -> 1500: gpt-oss-120b reviews were cut off (300-600 reasoning tokens + ~450 visible) | plan.md, .env.example, src/server/environment.ts | plan value 800 |
@@ -55,6 +56,8 @@ Latest authoritative state first. Separate current scope from historical records
 | 2026-11-18 | User asked for an SDD plan for programming the prototype, based on the team's SDD kit | memory/, specs/001-mockup-prototype/, AGENTS.md | none |
 
 ## Last handoff
+
+- 2026-11-23: T013 prepared, NOT measured. e1/answers.yaml (20 answers, author intent not recorded), blank e1/labels.yaml, `npm run e1` runner with guards (real provider, filled labels, clean tree, no existing results.json). Protocol clarification: strong means question score >= 3.0. Waiting for blind labels from CTO and a second developer; Groq daily quota was exhausted today. Mock dry run in scratch passed.
 
 - 2026-11-23: T011 implemented, NOT checked: needs 2 real vacancy texts (agent
   wrote Java and Data Analyst ones) and team (CEO) review of prompt texts.
