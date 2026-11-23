@@ -16,7 +16,7 @@ Latest authoritative state first. Separate current scope from historical records
   permission to install dependencies, initialize local Git, or activate local
   agent tooling. The host must still permit these operations; user authorization
   does not change this session's enforced sandbox policy.
-- Current checkpoint: CP-001 not reached.
+- Current checkpoint: CP-001 approved 2026-11-23. AI provider and budget still not chosen.
 - Standing choices for setup: Ukrainian UI; TypeScript, Next.js App Router,
   Tailwind, Zod, YAML, Vitest and Playwright from plan.md; npm with exact direct
   versions; Node 22.12+ on the 22 branch; Codex for this setup session. No remote
@@ -32,6 +32,7 @@ Latest authoritative state first. Separate current scope from historical records
 
 | Date | Decision and user instruction | Scope and affected paths | Supersedes |
 | --- | --- | --- | --- |
+| 2026-11-23 | User: "i approve, continue" after the CP-001 report: CP-001 approved, provisional decisions confirmed (plan in first demo, weak topic < 3.0), push of c329afb approved. Agent took T010 code with a stubbed HTTP client; no provider, budget or paid call chosen | tasks.md, src/server/llm/, remote main | Provisional FR-012 and weak-cutoff findings |
 | 2026-11-22 | User: "не важливо, це ми потім перевіримо": manual timed C1-C4 run (AC-503) deferred to the team; the process killed on port 3000 needs no action | T009 stays unchecked until the timed run | none |
 | 2026-11-22 | User: "approve" T003 and T007 (including the manual keyboard pass) and "yes you may" push to the private repo; Figma link https://www.figma.com/design/Q3UOBPMI3ZvpkXZrjP3MRd/Figma-basics?node-id=621-10 | tasks.md, design-handoff.md, remote main | Open T003/T007 reviews |
 | 2026-11-22 | User: "continue on working and also yes you can make commits on your own". Agent commits locally per task; agent took T007 on the provisional T003 design | Git history, app/, src/ui/, tests/e2e/ | none |
@@ -191,10 +192,10 @@ Latest authoritative state first. Separate current scope from historical records
 
 ## Design findings to resolve before feature implementation
 
-- Provisional 2026-11-21: preparation plan is in the first demo (API done in
+- Confirmed 2026-11-23 (CP-001): preparation plan is in the first demo (API done in
   T006); team to confirm the FR-012 P2 exception at CP-001.
 - Resolved 2026-11-21: topic mapping (see plan.md, «Теми: канонічні id і власні теми»).
-- Provisional 2026-11-21 (agent, after "continue working"): plan weak cutoff is
+- Confirmed 2026-11-23 (CP-001): plan weak cutoff is
   < 3.0 on the topic mean; confirm at CP-001.
 - Define cross-field state invariants and the total timeout/retry budget.
 - Full AC-501 verification must cover server egress as well as browser requests;
