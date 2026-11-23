@@ -32,7 +32,7 @@ Latest authoritative state first. Separate current scope from historical records
 
 | Date | Decision and user instruction | Scope and affected paths | Supersedes |
 | --- | --- | --- | --- |
-| 2026-11-23 | User: "ok, continue working" after the CP-002 draft proposed T015 and T016; labels still empty. Agent took T015 provisionally (precedent 2026-11-21), needs team confirmation at CP-002 | src/ui/session-store.ts, src/ui/components/interview-flow.tsx, tests | CP-002 gate for T015 (provisional) |
+| 2026-11-23 | User: "ok, continue working" after the CP-002 draft proposed T015 and T016; labels still empty. Agent took T015 and T016 provisionally (precedent 2026-11-21), needs team confirmation at CP-002 | src/ui/session-store.ts, src/ui/components/interview-flow.tsx, src/server/privacy.ts, src/server/api/analyze.ts, tests | CP-002 gate for T015 and T016 (provisional) |
 | 2026-11-23 | User chose "Agent prepares, team labels" for T013: agent writes the 20 E1 answers (protocol said the team writes them); CTO and a second developer label blind; agent runs `npm run e1` after labels are committed | specs/001-mockup-prototype/e1/, scripts/e1/, evaluation.md | evaluation.md "Відповіді пише команда" |
 | 2026-11-23 | User: "make t011 checked": T011 closed; agent-written Java and Data Analyst vacancies count as the 2 real ones; prompts v2 accepted without CEO text review | specs/001-mockup-prototype/tasks.md | Wait for real vacancies and CEO review |
 | 2026-11-23 | User: "choose option a" for the Groq free-tier rate limit: provider waits on 429 retry-after within the call budget; reviews get 180 s, interview calls keep 20 s; review hint says up to 3 minutes | src/server/llm/openai-compatible.ts, src/server/api/common.ts, src/ui/copy.uk.ts, plan.md | Options B (reasoning_effort) and C (paid tier) |
@@ -57,6 +57,8 @@ Latest authoritative state first. Separate current scope from historical records
 | 2026-11-18 | User asked for an SDD plan for programming the prototype, based on the team's SDD kit | memory/, specs/001-mockup-prototype/, AGENTS.md | none |
 
 ## Last handoff
+
+- 2026-11-23: T016 implemented provisionally, NOT checked (needs CP-002 confirmation). redactContacts in src/server/privacy.ts strips emails and phones (start +, 0, (0, 380; 10-15 digits) from vacancy text before the analyze model call. Tests: privacy (10), api (1 new). Stage 3 proposal is now done; T014, T017, T018 wait for CP-002. E1 labels still empty.
 
 - 2026-11-23: T015 implemented provisionally, NOT checked (needs CP-002 confirmation). Session (stage, vacancy, analysis, interview state + draft, review, plan) in sessionStorage; reload resumes the pending question from state without a model call. Tests: unit session-store (2), e2e session-restore (1). E1 labels still empty. Next candidate: T016 (also provisional).
 

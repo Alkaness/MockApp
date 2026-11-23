@@ -4,6 +4,7 @@ import {
   vacancyAnalysisSchema,
   type VacancyAnalysis,
 } from '@/domain/schemas';
+import { redactContacts } from '@/server/privacy';
 import { normalizeTopics } from '@/server/topics';
 import { copy } from '@/ui/copy.uk';
 import { callModel, ValidationError, type Deps } from './common';
@@ -42,7 +43,7 @@ export async function analyzeVacancy(
 
   return callModel(
     deps,
-    { kind: 'analyze', text, language: input.language },
+    { kind: 'analyze', text: redactContacts(text), language: input.language },
     // Duplicates collapse in normalizeTopics; fewer than 3 left counts as invalid output.
     (out) =>
       vacancyAnalysisSchema.safeParse({

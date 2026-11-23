@@ -115,6 +115,16 @@ describe('POST /api/vacancy/analyze', () => {
     expect(generate).toHaveBeenCalledTimes(2);
   });
 
+  it('sends the vacancy to the model without emails and phones (FR-015)', async () => {
+    const { deps, generate } = stubProvider();
+    const text = `${vacancy(300)} Контакти: hr@company.ua, +380 67 123 45 67.`;
+    await post(analyzeVacancy, { text, language: 'uk' }, deps);
+    const sent = (generate.mock.calls[0][0] as { text: string }).text;
+    expect(sent).not.toMatch(/hr@company|123 45 67/);
+    expect(sent).toContain('[email приховано]');
+    expect(sent).toContain('[телефон приховано]');
+  });
+
   it('treats topics that collapse below 3 after normalization as invalid output', async () => {
     const { deps, generate } = stubProvider(() => ({
       level: 'junior',
