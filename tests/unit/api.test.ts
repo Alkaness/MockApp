@@ -162,7 +162,7 @@ describe('POST /api/vacancy/analyze', () => {
     const env = parseEnvironment({ LLM_PROVIDER: 'openai-compatible' });
     const real: Deps = {
       data,
-      provider: () => createProvider(env),
+      provider: () => createProvider(env, data),
       timeoutMs: 50,
     };
     const { status, json } = await post(

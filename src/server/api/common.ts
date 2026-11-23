@@ -25,9 +25,10 @@ let cached: Deps | undefined;
 export function getDeps(): Deps {
   if (!cached) {
     const env = parseEnvironment(process.env);
+    const data = loadData();
     cached = {
-      data: loadData(),
-      provider: () => createProvider(env),
+      data,
+      provider: () => createProvider(env, data),
       timeoutMs: env.LLM_TIMEOUT_MS,
     };
   }

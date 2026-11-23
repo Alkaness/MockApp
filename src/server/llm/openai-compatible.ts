@@ -42,11 +42,18 @@ export class OpenAiCompatibleProvider implements LlmProvider {
           signal: AbortSignal.timeout(timeoutMs),
         },
       );
-      if (!response.ok)
+      if (!response.ok) {
+        // Groq answers 400 json_validate_failed when the model broke JSON mode: invalid output, so the caller retries.
+        const error = (await response.json().catch(() => undefined)) as
+          | { error?: { code?: unknown } }
+          | undefined;
+        if (error?.error?.code === 'json_validate_failed')
+          throw new LlmError('llm_invalid', 'provider rejected model JSON');
         throw new LlmError(
           'llm_unavailable',
           `provider HTTP ${response.status}`,
         );
+      }
       const body = (await response.json()) as {
         choices?: { message?: { content?: unknown } }[];
       };

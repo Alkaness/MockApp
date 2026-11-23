@@ -197,7 +197,7 @@ LLM_BASE_URL=                # адреса сумісного API
 LLM_API_KEY=                 # лише в .env, ніколи в Git
 LLM_MODEL=                   # назва моделі обраного провайдера
 LLM_TIMEOUT_MS=20000
-LLM_MAX_TOKENS=800
+LLM_MAX_TOKENS=1500          # 800 обрізало розбір: reasoning-моделі витрачають 300-600 токенів на міркування (T011)
 DEMO_RATE_LIMIT_PER_HOUR=0   # 0 = вимкнено (P2)
 ```
 

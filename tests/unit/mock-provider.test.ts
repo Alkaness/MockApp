@@ -8,10 +8,13 @@ import {
   startInterview,
 } from '@/domain/interview-engine';
 import type { InterviewState, VacancyAnalysis } from '@/domain/schemas';
+import { loadData } from '@/server/data-loader';
 import { parseEnvironment } from '@/server/environment';
 import { createProvider } from '@/server/llm';
 import { MockProvider } from '@/server/llm/mock';
 import { LlmError, llmOutSchemas, type LlmCall } from '@/server/llm/provider';
+
+const data = loadData();
 
 const provider = new MockProvider();
 const criterionIds = ['correctness', 'completeness', 'clarity'];
@@ -161,12 +164,17 @@ describe('MockProvider', () => {
 
 describe('createProvider', () => {
   it('returns the mock provider in mock mode', () => {
-    expect(createProvider(parseEnvironment({}))).toBeInstanceOf(MockProvider);
+    expect(createProvider(parseEnvironment({}), data)).toBeInstanceOf(
+      MockProvider,
+    );
   });
 
   it('refuses the real provider without a key, URL or model', () => {
     expect(() =>
-      createProvider(parseEnvironment({ LLM_PROVIDER: 'openai-compatible' })),
+      createProvider(
+        parseEnvironment({ LLM_PROVIDER: 'openai-compatible' }),
+        data,
+      ),
     ).toThrow(LlmError);
   });
 });

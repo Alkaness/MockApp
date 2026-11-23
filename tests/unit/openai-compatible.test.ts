@@ -1,8 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
+import { loadData } from '@/server/data-loader';
 import { parseEnvironment } from '@/server/environment';
 import { createProvider } from '@/server/llm';
 import { OpenAiCompatibleProvider } from '@/server/llm/openai-compatible';
 import { LlmError, type LlmCall } from '@/server/llm/provider';
+
+const data = loadData();
 
 const config = {
   baseUrl: 'https://llm.example.test/v1/',
@@ -82,6 +85,13 @@ describe('OpenAiCompatibleProvider', () => {
   it.each([
     ['missing content', Response.json({ choices: [] })],
     ['content that is not JSON', completion('Ось ваш JSON: {')],
+    [
+      'Groq json_validate_failed',
+      Response.json(
+        { error: { code: 'json_validate_failed', message: 'Failed' } },
+        { status: 400 },
+      ),
+    ],
   ])('maps %s to llm_invalid so the caller retries', async (_, response) => {
     expect(await codeOf(provider(async () => response).generate(call))).toBe(
       'llm_invalid',
@@ -112,7 +122,7 @@ describe('createProvider in real mode', () => {
   };
 
   it('builds the provider from the environment', () => {
-    expect(createProvider(parseEnvironment(full))).toBeInstanceOf(
+    expect(createProvider(parseEnvironment(full), data)).toBeInstanceOf(
       OpenAiCompatibleProvider,
     );
   });
@@ -121,7 +131,7 @@ describe('createProvider in real mode', () => {
     'refuses with llm_unavailable when %s is empty',
     (name) => {
       expect(() =>
-        createProvider(parseEnvironment({ ...full, [name]: '' })),
+        createProvider(parseEnvironment({ ...full, [name]: '' }), data),
       ).toThrow(
         expect.objectContaining({
           code: 'llm_unavailable',

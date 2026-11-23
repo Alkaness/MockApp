@@ -32,6 +32,7 @@ Latest authoritative state first. Separate current scope from historical records
 
 | Date | Decision and user instruction | Scope and affected paths | Supersedes |
 | --- | --- | --- | --- |
+| 2026-11-23 | Agent raised LLM_MAX_TOKENS default 800 -> 1500: gpt-oss-120b reviews were cut off (300-600 reasoning tokens + ~450 visible) | plan.md, .env.example, src/server/environment.ts | plan value 800 |
 | 2026-11-23 | User chose Groq (OpenAI-compatible, base URL https://api.groq.com/openai/v1), model openai/gpt-oss-120b, budget "Free tier only, 0 UAH"; user put the key in chat and allowed the agent to write it to .env (agent advised rotating it) | .env (ignored), T010-T013 | Explicit hold "no paid AI API usage until provider and budget are chosen" |
 | 2026-11-23 | User: "i approve, continue" after the CP-001 report: CP-001 approved, provisional decisions confirmed (plan in first demo, weak topic < 3.0), push of c329afb approved. Agent took T010 code with a stubbed HTTP client; no provider, budget or paid call chosen | tasks.md, src/server/llm/, remote main | Provisional FR-012 and weak-cutoff findings |
 | 2026-11-22 | User: "не важливо, це ми потім перевіримо": manual timed C1-C4 run (AC-503) deferred to the team; the process killed on port 3000 needs no action | T009 stays unchecked until the timed run | none |
@@ -52,6 +53,14 @@ Latest authoritative state first. Separate current scope from historical records
 | 2026-11-18 | User asked for an SDD plan for programming the prototype, based on the team's SDD kit | memory/, specs/001-mockup-prototype/, AGENTS.md | none |
 
 ## Last handoff
+
+- 2026-11-23: T011 implemented, NOT checked: needs 2 real vacancy texts (agent
+  wrote Java and Data Analyst ones) and team (CEO) review of prompt texts.
+  5 real Groq sessions passed schemas (details in verification.md). Blocker for
+  real mode on the free tier: evaluate needs ~11k tokens at once, Groq free limit
+  is 8000 tokens/min, so the app returns 503. Options for the team: honor 429
+  retry-after with a longer evaluate budget, lower reasoning_effort, or a paid tier.
+  Harness script stayed in the session scratchpad (not committed).
 
 - 2026-11-23: T010 done. Manual call with the Groq key passed (provider class,
   test prompt, schema-valid JSON, 0.7 s). gpt-oss-120b spent 148 of 177 completion
