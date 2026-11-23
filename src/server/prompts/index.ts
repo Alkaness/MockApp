@@ -4,7 +4,7 @@ import type { LlmCall } from '@/server/llm/provider';
 import { resolveTopic } from '@/server/topics';
 
 // Versioned prompts (T011). Bump PROMPT_VERSION on any wording change; it goes to evaluation.md and metrics.
-export const PROMPT_VERSION = 'v1';
+export const PROMPT_VERSION = 'v2';
 
 // Injection guard: user text (vacancy, answers) never enters the system message;
 // it goes to the user message as JSON string values, which the system message declares to be data only.
@@ -18,7 +18,7 @@ const KIND_TASK = {
   theory:
     'Постав одне теоретичне питання з теми «{topic}», на яке кандидат може відповісти текстом за 2-5 хвилин.',
   practical:
-    'Постав одне практичне завдання з теми «{topic}»: кандидат має описати кроки розв’язання і написати короткий код або псевдокод. Завдання має бути посильним за 10 хвилин у текстовому полі.',
+    'Постав одне практичне завдання з теми «{topic}»: кандидат має описати кроки розв’язання і написати короткий код або псевдокод. Завдання має бути посильним за 10 хвилин у текстовому полі: одна невелика функція, запит або кілька команд, без налаштування середовища і без багатокрокових сценаріїв.',
   behavioral:
     'Постав одне поведінкове питання про досвід роботи, навчання або командної роботи, доречне для junior-кандидата (наприклад, дедлайни, помилки, навчання нового, конфлікти).',
 };
@@ -78,7 +78,7 @@ export function createPrompts(data: AppData) {
           `Завдання: оціни відповідь кандидата рівня ${LEVELS[call.analysis.level]} за рубрикою.
 Для кожного критерію рубрики дай ціле score від 1 до 5 (дескриптори описують 1, 3 і 5; 2 і 4 — проміжні) і reason — одне речення, чому саме така оцінка.
 Оцінюй лише зміст відповіді та уточнення. Відповідь не по темі або порожня — 1 за кожним критерієм. Не завищуй оцінки.
-strengths — до 3 коротких пунктів, що вийшло добре (може бути порожнім). mistakes — до 3 конкретних помилок або прогалин.
+strengths — до 3 коротких пунктів, що справді вийшло добре по суті питання; не хвали за стислість чи форму; якщо таких немає, поверни порожній масив. mistakes — до 3 конкретних помилок або прогалин.
 strongAnswer — приклад сильної відповіді на питання, до 700 символів.
 Схема: {"scores": [{"criterionId": string, "score": 1-5, "reason": string}], "strengths": string[], "mistakes": string[], "strongAnswer": string}`,
           {

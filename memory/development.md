@@ -61,6 +61,10 @@ Latest authoritative state first. Separate current scope from historical records
   limit (8000 tokens/min vs ~11k per review) solved with option A: provider waits
   on 429 retry-after within the budget (20 s turns, 180 s per review); app-path
   run: review took 91 s.
+  Groq free tier also has 200,000 tokens/day (TPD, rolling; only in the 429 error
+  text). One session is ~21k tokens, so ~9 sessions/day; testing on 2026-11-23
+  used it up. Prompts v2 (smaller practical tasks, no padded strengths) checked on
+  1 session only. T011 still waits for 2 real vacancy texts and CEO prompt review.
   Harness script stayed in the session scratchpad (not committed).
 
 - 2026-11-23: T010 done. Manual call with the Groq key passed (provider class,
