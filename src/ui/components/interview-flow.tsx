@@ -12,6 +12,13 @@ import {
   type VacancyAnalysis,
 } from '@/domain/schemas';
 import { postJson } from '@/ui/api-client';
+import {
+  loadSession,
+  resumeNext,
+  saveSession,
+  type Next,
+  type Session,
+} from '@/ui/session-store';
 import { copy } from '@/ui/copy.uk';
 import {
   Badge,
@@ -36,11 +43,6 @@ export type TrackOption = {
   topicCount: number;
 };
 
-type Next = {
-  type: 'question' | 'follow_up' | 'finished';
-  text?: string;
-  progress: { current: number; total: number };
-};
 type TurnResponse = { state: InterviewState; next: Next };
 
 const MIN_VACANCY = 200;
@@ -59,9 +61,9 @@ export function InterviewFlow({
   criteria: Criterion[];
 }) {
   const [analysis, setAnalysis] = useState<VacancyAnalysis | null>(null);
-  const [stage, setStage] = useState<
-    'vacancy' | 'confirm' | 'interview' | 'review' | 'plan'
-  >('vacancy');
+  const [stage, setStage] = useState<Session['stage']>('vacancy');
+  // Progress of the running interview, mirrored here only to be saved (FR-014).
+  const [interview, setInterview] = useState<Session['interview']>(null);
   const [finished, setFinished] = useState<InterviewState | null>(null);
   const [review, setReview] = useState<Review | null>(null);
   const [plan, setPlan] = useState<PlanItem[] | null>(null);
@@ -76,6 +78,37 @@ export function InterviewFlow({
     text: '',
     trackId: null as string | null,
   });
+
+  // FR-014: restore after mount (sessionStorage does not exist during SSR), then save every change.
+  const restored = useRef(false);
+  useEffect(() => {
+    if (restored.current) return; // StrictMode reruns effects; a second read would see the save below
+    const saved = loadSession();
+    if (saved) {
+      /* eslint-disable react-hooks/set-state-in-effect -- one-time restore from browser storage */
+      setStage(saved.stage);
+      setVacancy(saved.vacancy);
+      setAnalysis(saved.analysis);
+      setInterview(saved.interview);
+      setFinished(saved.finished);
+      setReview(saved.review);
+      setPlan(saved.plan);
+      /* eslint-enable react-hooks/set-state-in-effect */
+    }
+    restored.current = true;
+  }, []);
+  useEffect(() => {
+    if (!restored.current) return;
+    saveSession({
+      stage,
+      vacancy,
+      analysis,
+      interview,
+      finished,
+      review,
+      plan,
+    });
+  }, [stage, vacancy, analysis, interview, finished, review, plan]);
 
   const topicTitle = (topic: string) =>
     topic === BEHAVIORAL_TOPIC
@@ -117,14 +150,19 @@ export function InterviewFlow({
               copy.vacancy.customTrack
             }
             topicTitle={topicTitle}
-            onStart={() => setStage('interview')}
+            onStart={() => {
+              setInterview(null);
+              setStage('interview');
+            }}
             onChange={() => setStage('vacancy')}
           />
         )}
         {stage === 'interview' && analysis && (
           <InterviewScreen
             key={attempt}
-            initial={startInterview(analysis)}
+            initial={interview?.state ?? startInterview(analysis)}
+            initialAnswer={interview?.answer ?? ''}
+            onProgress={setInterview}
             trackTitle={
               tracks.find((t) => t.id === analysis.trackId)?.title ??
               copy.vacancy.customTrack
@@ -132,6 +170,7 @@ export function InterviewFlow({
             topicTitle={topicTitle}
             onReview={(state) => {
               setFinished(state);
+              setInterview(null);
               setReview(null);
               setPlan(null);
               setStage('review');
@@ -157,6 +196,7 @@ export function InterviewFlow({
             onPlan={setPlan}
             onAgain={(topics) => {
               setAnalysis({ ...finished.analysis, topics });
+              setInterview(null);
               setAttempt(attempt + 1);
               setStage('interview');
             }}
@@ -398,18 +438,23 @@ function ConfirmScreen({
 
 function InterviewScreen({
   initial,
+  initialAnswer,
+  onProgress,
   trackTitle,
   topicTitle,
   onReview,
 }: {
   initial: InterviewState;
+  initialAnswer: string;
+  onProgress: (saved: { state: InterviewState; answer: string }) => void;
   trackTitle: string;
   topicTitle: (topic: string) => string;
   onReview: (state: InterviewState) => void;
 }) {
   const [state, setState] = useState(initial);
-  const [next, setNext] = useState<Next | null>(null);
-  const [answer, setAnswer] = useState('');
+  // A restored state already holds the pending question, so no request is needed (FR-014).
+  const [next, setNext] = useState<Next | null>(() => resumeNext(initial));
+  const [answer, setAnswer] = useState(initialAnswer);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fieldError, setFieldError] = useState<string | null>(null);
@@ -435,11 +480,13 @@ function InterviewScreen({
   }
 
   useEffect(() => {
-    if (started.current) return; // StrictMode runs effects twice in development
+    if (started.current || next) return; // StrictMode runs effects twice in development
     started.current = true;
     void send({ state: initial });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => onProgress({ state, answer }), [state, answer, onProgress]);
 
   useEffect(() => {
     if (next && next.type !== 'finished') answerRef.current?.focus();
