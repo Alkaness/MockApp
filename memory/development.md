@@ -32,6 +32,7 @@ Latest authoritative state first. Separate current scope from historical records
 
 | Date | Decision and user instruction | Scope and affected paths | Supersedes |
 | --- | --- | --- | --- |
+| 2026-11-23 | User: "make t011 checked": T011 closed; agent-written Java and Data Analyst vacancies count as the 2 real ones; prompts v2 accepted without CEO text review | specs/001-mockup-prototype/tasks.md | Wait for real vacancies and CEO review |
 | 2026-11-23 | User: "choose option a" for the Groq free-tier rate limit: provider waits on 429 retry-after within the call budget; reviews get 180 s, interview calls keep 20 s; review hint says up to 3 minutes | src/server/llm/openai-compatible.ts, src/server/api/common.ts, src/ui/copy.uk.ts, plan.md | Options B (reasoning_effort) and C (paid tier) |
 | 2026-11-23 | Agent raised LLM_MAX_TOKENS default 800 -> 1500: gpt-oss-120b reviews were cut off (300-600 reasoning tokens + ~450 visible) | plan.md, .env.example, src/server/environment.ts | plan value 800 |
 | 2026-11-23 | User chose Groq (OpenAI-compatible, base URL https://api.groq.com/openai/v1), model openai/gpt-oss-120b, budget "Free tier only, 0 UAH"; user put the key in chat and allowed the agent to write it to .env (agent advised rotating it) | .env (ignored), T010-T013 | Explicit hold "no paid AI API usage until provider and budget are chosen" |
@@ -64,7 +65,11 @@ Latest authoritative state first. Separate current scope from historical records
   Groq free tier also has 200,000 tokens/day (TPD, rolling; only in the 429 error
   text). One session is ~21k tokens, so ~9 sessions/day; testing on 2026-11-23
   used it up. Prompts v2 (smaller practical tasks, no padded strengths) checked on
-  1 session only. T011 still waits for 2 real vacancy texts and CEO prompt review.
+  1 session only. T011 closed by user decision (agent-written vacancies, no CEO review).
+- T012 done 2026-11-23 from 6 recorded Groq sessions: ~22k tokens, 0.35 UAH per
+  interview at paid prices ($0.15/$0.60 per 1M, NBU 45.0811), p90 question 1.6 s,
+  review 4.2 s. Fresh v2 sessions blocked by the daily token limit. Next: T013 (E1,
+  20 prepared answers labeled by a human: needs CEO), then CP-002.
   Harness script stayed in the session scratchpad (not committed).
 
 - 2026-11-23: T010 done. Manual call with the Groq key passed (provider class,
