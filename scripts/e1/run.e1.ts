@@ -52,7 +52,7 @@ function readYaml<T>(file: string, schema: z.ZodType<T>): T {
   return schema.parse(parse(readFileSync(path.join(dir, file), 'utf8')));
 }
 
-test('E1 scoring quality', { timeout: 3_600_000 }, async () => {
+test('E1 scoring quality', { timeout: 0 }, async () => {
   if (existsSync('.env')) process.loadEnvFile('.env');
   const env = parseEnvironment(process.env);
   const resultsFile = path.join(dir, 'results.json');
@@ -75,7 +75,8 @@ test('E1 scoring quality', { timeout: 3_600_000 }, async () => {
   )
     throw new Error('labels.yaml must label every answer id exactly once');
 
-  const deps = getDeps();
+  // Offline batch, not a user request: wait out free-tier daily-limit 429s for up to 20 min per review.
+  const deps = { ...getDeps(), reviewBudgetMs: 1_200_000 };
   const { rubric, tracks } = deps.data;
   const criterionIds = rubric.criteria.map((c) => c.id);
 
