@@ -42,7 +42,8 @@ const labelsSchema = z.record(
   z.string(),
   z.strictObject({
     a: label,
-    b: label,
+    // Null when only one labeler took part (decision 2026-11-23, recorded in evaluation.md).
+    b: label.nullable(),
     agreed: z.enum(['strong', 'weak', 'excluded']),
   }),
 );
@@ -125,8 +126,10 @@ test('E1 scoring quality', { timeout: 3_600_000 }, async () => {
         })),
       });
     } catch (error) {
-      if (!(error instanceof LlmError)) throw error;
-      // A failed review is a trainer miss, recorded separately (evaluation.md: refusals apart).
+      // Quota, network or timeout says nothing about scoring quality: abort without results.json.
+      if (!(error instanceof LlmError) || error.code !== 'llm_invalid')
+        throw error;
+      // Invalid output twice is a trainer miss, recorded separately (evaluation.md: refusals apart).
       rows.push({ id: a.id, agreed, error: error.code, match: false });
     }
   }
@@ -137,8 +140,10 @@ test('E1 scoring quality', { timeout: 3_600_000 }, async () => {
     denominator: counted.length,
     excluded: rows.length - counted.length,
     errors: rows.filter((r) => 'error' in r).length,
-    labelerDisagreements: ids.filter((id) => labels[id].a !== labels[id].b)
-      .length,
+    labelers: ids.every((id) => labels[id].b) ? 2 : 1,
+    labelerDisagreements: ids.filter(
+      (id) => labels[id].b && labels[id].a !== labels[id].b,
+    ).length,
     target: 'at least 80% of denominator (16 of 20)',
   };
   const fixation = {
