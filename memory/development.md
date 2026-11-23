@@ -57,6 +57,8 @@ Latest authoritative state first. Separate current scope from historical records
 
 ## Last handoff
 
+- 2026-11-23: CP-002 report drafted in specs/001-mockup-prototype/cp-002.md (speed, cost, reliability from T010-T012; E1 pending; agent proposes T015 and T016 for Stage 3). User chose this option and the push of 8f9f3b0. Next: wait for committed e1/labels.yaml, then npm run e1.
+
 - 2026-11-23: T013 prepared, NOT measured. e1/answers.yaml (20 answers, author intent not recorded), blank e1/labels.yaml, `npm run e1` runner with guards (real provider, filled labels, clean tree, no existing results.json). Protocol clarification: strong means question score >= 3.0. Waiting for blind labels from CTO and a second developer; Groq daily quota was exhausted today. Mock dry run in scratch passed.
 
 - 2026-11-23: T011 implemented, NOT checked: needs 2 real vacancy texts (agent
