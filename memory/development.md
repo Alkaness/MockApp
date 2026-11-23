@@ -16,12 +16,12 @@ Latest authoritative state first. Separate current scope from historical records
   permission to install dependencies, initialize local Git, or activate local
   agent tooling. The host must still permit these operations; user authorization
   does not change this session's enforced sandbox policy.
-- Current checkpoint: CP-001 approved 2026-11-23. AI provider and budget still not chosen.
+- Current checkpoint: CP-001 approved 2026-11-23. AI provider: Groq, openai/gpt-oss-120b, free tier only (0 UAH), chosen 2026-11-23.
 - Standing choices for setup: Ukrainian UI; TypeScript, Next.js App Router,
   Tailwind, Zod, YAML, Vitest and Playwright from plan.md; npm with exact direct
   versions; Node 22.12+ on the 22 branch; Codex for this setup session. No remote
   repository provider, visibility, AI provider or paid budget was selected.
-- Explicit holds: no paid AI API usage until provider and budget are chosen;
+- Explicit holds: real AI calls only on the Groq free tier (0 UAH, no billing);
   no public deployment; repository is private (2026-11-21); survey responses
   and respondent emails stay outside Git.
 - Working tree: scaffold files and the unpacked SDD package are present. Root
@@ -32,6 +32,7 @@ Latest authoritative state first. Separate current scope from historical records
 
 | Date | Decision and user instruction | Scope and affected paths | Supersedes |
 | --- | --- | --- | --- |
+| 2026-11-23 | User chose Groq (OpenAI-compatible, base URL https://api.groq.com/openai/v1), model openai/gpt-oss-120b, budget "Free tier only, 0 UAH"; user put the key in chat and allowed the agent to write it to .env (agent advised rotating it) | .env (ignored), T010-T013 | Explicit hold "no paid AI API usage until provider and budget are chosen" |
 | 2026-11-23 | User: "i approve, continue" after the CP-001 report: CP-001 approved, provisional decisions confirmed (plan in first demo, weak topic < 3.0), push of c329afb approved. Agent took T010 code with a stubbed HTTP client; no provider, budget or paid call chosen | tasks.md, src/server/llm/, remote main | Provisional FR-012 and weak-cutoff findings |
 | 2026-11-22 | User: "не важливо, це ми потім перевіримо": manual timed C1-C4 run (AC-503) deferred to the team; the process killed on port 3000 needs no action | T009 stays unchecked until the timed run | none |
 | 2026-11-22 | User: "approve" T003 and T007 (including the manual keyboard pass) and "yes you may" push to the private repo; Figma link https://www.figma.com/design/Q3UOBPMI3ZvpkXZrjP3MRd/Figma-basics?node-id=621-10 | tasks.md, design-handoff.md, remote main | Open T003/T007 reviews |
@@ -51,6 +52,13 @@ Latest authoritative state first. Separate current scope from historical records
 | 2026-11-18 | User asked for an SDD plan for programming the prototype, based on the team's SDD kit | memory/, specs/001-mockup-prototype/, AGENTS.md | none |
 
 ## Last handoff
+
+- 2026-11-23: T010 done. Manual call with the Groq key passed (provider class,
+  test prompt, schema-valid JSON, 0.7 s). gpt-oss-120b spent 148 of 177 completion
+  tokens on reasoning: T011 must check that reviews fit LLM_MAX_TOKENS=800 or
+  lower reasoning_effort (Groq supports it for gpt-oss). .env now holds the Groq
+  base URL, key and model with LLM_PROVIDER=mock; set openai-compatible for real
+  mode. Next: T011 (prompts), needs authorization.
 
 - 2026-11-23: T010 implemented, NOT checked: needs the team to choose a provider
   and budget, then one manual call with a key in .env. OpenAiCompatibleProvider

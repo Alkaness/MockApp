@@ -93,13 +93,13 @@
 
 ## Етап 2. Реальний AI
 
-- [ ] **T010** Провайдер `openai-compatible`: тайм-аут 20 с, `LLM_MAX_TOKENS`, JSON-відповідь, без логування текстів, конфігурація через змінні середовища. - CTO
+- [x] **T010** Провайдер `openai-compatible`: тайм-аут 20 с, `LLM_MAX_TOKENS`, JSON-відповідь, без логування текстів, конфігурація через змінні середовища. - CTO
 
   Вимоги: FR-008, FR-011, AC-205.
   Залежності: CP-001, обраний провайдер.
   Завершення: виклики проходять з ключем у `.env`; без ключа сервер явно відмовляє і пропонує демо-режим.
   Перевірка: Vitest з підміненим HTTP-клієнтом; ручний виклик з ключем.
-  Стан 23.11.2026: `src/server/llm/openai-compatible.ts` надсилає `POST {LLM_BASE_URL}/chat/completions` з `LLM_MODEL`, `max_tokens` = `LLM_MAX_TOKENS`, `response_format: json_object`, температурою 0.2 і `AbortSignal.timeout(LLM_TIMEOUT_MS)`. Помилки: обрив за тайм-аутом -> `llm_timeout`; HTTP не 2xx, мережа, тіло не JSON -> `llm_unavailable`; немає вмісту або вміст не JSON -> `llm_invalid` (повтор у `callModel`). Нічого не логується. `createProvider` без ключа, URL або моделі відмовляє з `llm_unavailable` (503, текст пропонує демо-режим). Промпт у `src/server/prompts/index.ts` — заглушка до T011. Vitest з підміненим `fetch`: 13 нових тестів; `sh scripts/check.sh` код 0 (Vitest 86/86, Playwright 8/8). CI зелений: https://github.com/Alkaness/MockApp/actions/runs/45176183046. Не зроблено: ручний виклик з ключем — провайдера і бюджет не обрано, тому задача не відмічена.
+  Стан 23.11.2026: `src/server/llm/openai-compatible.ts` надсилає `POST {LLM_BASE_URL}/chat/completions` з `LLM_MODEL`, `max_tokens` = `LLM_MAX_TOKENS`, `response_format: json_object`, температурою 0.2 і `AbortSignal.timeout(LLM_TIMEOUT_MS)`. Помилки: обрив за тайм-аутом -> `llm_timeout`; HTTP не 2xx, мережа, тіло не JSON -> `llm_unavailable`; немає вмісту або вміст не JSON -> `llm_invalid` (повтор у `callModel`). Нічого не логується. `createProvider` без ключа, URL або моделі відмовляє з `llm_unavailable` (503, текст пропонує демо-режим). Промпт у `src/server/prompts/index.ts` — заглушка до T011. Vitest з підміненим `fetch`: 13 нових тестів; `sh scripts/check.sh` код 0 (Vitest 86/86, Playwright 8/8). CI зелений: https://github.com/Alkaness/MockApp/actions/runs/45176183046. Ручний виклик 23.11.2026 (Groq, `openai/gpt-oss-120b`, безкоштовний тариф, ключ лише в `.env`): `OpenAiCompatibleProvider` з тестовим промптом повернув JSON, що пройшов `questionOutSchema`; прямий запит з тим самим тілом: 0.7 с, `finish_reason: stop`, 152 токени промпту, 177 відповіді, з них 148 на міркування. Висновок для T011: міркування з'їдають `LLM_MAX_TOKENS`, довгі розбори можуть обрізатися — перевірити або знизити `reasoning_effort`.
 
 - [ ] **T011** Промпти аналізу вакансії, питань, уточнень і оцінювання за рубрикою; українська мова, захист від інструкцій у даних, `PROMPT_VERSION`. - CTO і CEO
 
