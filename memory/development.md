@@ -61,6 +61,8 @@ Latest authoritative state first. Separate current scope from historical records
 
 ## Last handoff
 
+- 2026-11-25: User: "do whats left and whats of your capability". Added demo/demo-backup.mp4 (81 s, Playwright recording of demo-script.md, guarded offline) and e2-kit.md (T019 moderator kit). T019 test itself, T020, timed manual run, E1 still need people. Tag `demo-defense` set on the pushed commit; move it with `git tag -f` + `git push -f origin demo-defense` if T020 changes the app.
+
 - 2026-11-25: T021 prep done, NOT checked. demo-script.md (5 min, copy-paste answers giving 2,8 of 5 in mock), 7 screenshots in specs/001-mockup-prototype/demo/, 3/3 guarded offline runs (one-off Playwright spec in scratch, not committed). Remaining: T019/T020, timed manual run by a person, backup video, `demo-defense` tag (team).
 
 - 2026-11-25: E1 skipped by user decision; run stopped before results.json. T013 unchecked, quality criterion unconfirmed. Remaining open work needs people: T009 timed manual run, T019 usability test (CMO, 5 participants), then T020, T021, CP-003. No agent task is unblocked.
