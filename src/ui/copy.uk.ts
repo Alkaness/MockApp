@@ -4,9 +4,9 @@ const score1 = (n: number) => n.toFixed(1).replace('.', ',');
 export const copy = {
   score: score1,
   brand: 'MockUp',
-  title: 'MockUp — практика технічних співбесід',
+  title: 'MockUp - практика технічних співбесід',
   description:
-    'Практика технічних співбесід під обрану вакансію — українською, у власному темпі.',
+    'Практика технічних співбесід під обрану вакансію - українською, у власному темпі.',
   privacy:
     'Не додавайте персональні дані до тексту вакансії чи відповідей на питання.',
   // Draft texts for T003, waiting for UI/UX approval before T007.
@@ -56,10 +56,10 @@ export const copy = {
     followUpBadge: 'Уточнення',
     answerLabel: 'Ваша відповідь',
     answerPlaceholder: 'Поясніть своїми словами. Можна навести приклад.',
-    submitHint: 'Ctrl + Enter — надіслати відповідь',
+    submitHint: 'Ctrl + Enter - надіслати відповідь',
     waitingHint:
       'Відповідь надіслано. Поле знову стане доступним з наступним питанням.',
-    answerKept: 'Вашу відповідь збережено — її не потрібно вводити знову.',
+    answerKept: 'Вашу відповідь збережено - її не потрібно вводити знову.',
     submit: 'Надіслати відповідь',
     skip: 'Не знаю',
     waiting: 'Готуємо наступне питання…',
@@ -108,7 +108,7 @@ export const copy = {
     materialsLabel: 'Матеріали',
     again: 'Пройти ще одну співбесіду з цих тем',
     why: (score: number, criterion: string, descriptor: string) =>
-      `Середній бал з теми: ${score1(score)} з 5. Найслабше місце — ${criterion.toLocaleLowerCase('uk')}: ${descriptor.toLocaleLowerCase('uk')}.`,
+      `Середній бал з теми: ${score1(score)} з 5. Найслабше місце - ${criterion.toLocaleLowerCase('uk')}: ${descriptor.toLocaleLowerCase('uk')}.`,
     customStudyHint: (criterion: string, target: string) =>
       `Попрацюйте над критерієм «${criterion}». Мета: ${target.toLocaleLowerCase('uk')}.`,
     noMaterials: 'Матеріали для цієї теми ще не додано',
@@ -124,7 +124,7 @@ export const copy = {
       'Додайте текст вакансії довжиною від 200 до 8000 символів або оберіть шаблон.',
     llm_timeout: 'AI не відповів вчасно. Спробуйте ще раз.',
     llm_invalid:
-      'AI повернув некоректну відповідь. Спробуйте ще раз — оцінки не вигадуються.',
+      'AI повернув некоректну відповідь. Спробуйте ще раз - оцінки не вигадуються.',
     llm_unavailable:
       'AI зараз недоступний. Спробуйте пізніше або скористайтеся демо-режимом.',
   },

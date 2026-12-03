@@ -22,7 +22,7 @@ Latest authoritative state first. Separate current scope from historical records
   versions; Node 22.12+ on the 22 branch; Codex for this setup session. No remote
   repository provider, visibility, AI provider or paid budget was selected.
 - Explicit holds: real AI calls only on the Groq free tier (0 UAH, no billing);
-  no public deployment; repository is private (2026-11-21); survey responses
+  public deployment on Vercel since 2026-12-03 (see decision log); repository public since 2026-12-02; survey responses
   and respondent emails stay outside Git.
 - Working tree: scaffold files and the unpacked SDD package are present. Root
   spec.md, plan.md and tasks.md are pointers to specs/001-mockup-prototype/.
@@ -32,6 +32,7 @@ Latest authoritative state first. Separate current scope from historical records
 
 | Date | Decision and user instruction | Scope and affected paths | Supersedes |
 | --- | --- | --- | --- |
+| 2026-12-03 | User asked to host the app and supplied a separate Groq key for the deploy: public deployment on Vercel Hobby, https://mock-app-rose.vercel.app, real mode (openai-compatible, openai/gpt-oss-120b, free tier), LLM_MAX_TOKENS 1500, WAF rate limit 40 requests per 600 s per IP on /api/. One live end-to-end run passed; blocking by the limit not tested; scoring quality still unverified. DEMO_RATE_LIMIT_PER_HOUR is still not implemented in code | Vercel project mock-app (env vars, firewall); repository public since 2026-12-02 | Explicit hold "no public deployment; repository is private" |
 | 2026-11-25 | User chose "Start T021 prep": T021 demo prep before T019/T020 (skipped for now). Agent does script, screenshots, 3 offline runs; video and `demo-defense` tag stay with the team | demo-script.md, demo/, tasks.md, verification.md | T021 dependency on T020 (partially) |
 | 2026-11-25 | User: "skip this moment because it will take to much time to check" while `npm run e1` was running. Run stopped, no results.json; E1 not measured, T013 stays unchecked | tasks.md, evaluation.md, cp-002.md | Plan to run E1 and record the result |
 | 2026-11-23 | User: "confirm t015 t016, t014 t017 t018 its for you to decide; and be like a cto and label the 20answers". T015, T016 checked; agent deferred T014, T017, T018 (reasons in tasks.md); agent labeled E1 as CTO (not blind, author of answers, one labeler) | tasks.md, e1/labels.yaml, evaluation.md, scripts/e1/run.e1.ts | Provisional T015/T016; E1 two blind labelers |

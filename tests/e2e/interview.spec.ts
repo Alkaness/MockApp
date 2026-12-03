@@ -29,7 +29,7 @@ test('template path: C1-C2 with the mouse, no AI analysis, 6 questions', async (
       analyzeBodies.push(r.postDataJSON());
   });
   await page.goto('/');
-  await expect(page).toHaveTitle('MockUp — практика технічних співбесід');
+  await expect(page).toHaveTitle('MockUp - практика технічних співбесід');
   await expect(page.locator('html')).toHaveAttribute('lang', 'uk');
   await expect(page.getByText(/Не додавайте персональні дані/)).toBeVisible(); // AC-105
 
