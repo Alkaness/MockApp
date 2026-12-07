@@ -401,6 +401,9 @@ function ConfirmScreen({
           {copy.vacancy.confirmHeading}
         </h1>
         <p className="text-muted">{copy.vacancy.confirmDescription}</p>
+        <p className="font-semibold">
+          {copy.vacancy.roleType(analysis.roleType)}
+        </p>
       </div>
       <dl className="flex flex-col gap-6 rounded-xl border border-line bg-surface p-6">
         <div className="flex flex-col gap-1.5">
@@ -561,7 +564,9 @@ function InterviewScreen({
             {turn && next ? (
               <>
                 <div className="flex flex-wrap items-center gap-2">
-                  <Badge tone="primary">{copy.slotKinds[turn.slot.kind]}</Badge>
+                  <Badge tone="primary">
+                    {copy.slotKind(turn.slot.kind, state.analysis.roleType)}
+                  </Badge>
                   <span className="text-sm text-muted">
                     {topicTitle(turn.slot.topic)}
                   </span>

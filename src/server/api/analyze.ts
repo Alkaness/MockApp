@@ -34,6 +34,7 @@ export async function analyzeVacancy(
       level: track.level,
       topics: track.topics.map((t) => t.id),
       language: input.language,
+      roleType: track.roleType,
     };
   }
 
@@ -51,6 +52,7 @@ export async function analyzeVacancy(
         level: out.level,
         topics: normalizeTopics(deps.data, out.topics),
         language: input.language,
+        roleType: out.roleType,
       }).data,
   );
 }

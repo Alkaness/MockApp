@@ -45,6 +45,7 @@ const state = startInterview({
   level: 'junior',
   topics: ['a', 'b', 'c', 'd', 'e'],
   language: 'uk',
+  roleType: 'technical',
 });
 
 describe('buildPlan (AC-401, AC-402)', () => {
@@ -74,6 +75,7 @@ describe('buildPlan (AC-401, AC-402)', () => {
       level: 'junior',
       topics: ['a', 'b', 'c'],
       language: 'uk',
+      roleType: 'technical',
     });
     // Topic a: slots 0 and 3 -> mean(2, 4) = 3; topic b: slots 1 and 4.
     const r: Review = {
@@ -103,6 +105,7 @@ describe('buildPlan (AC-401, AC-402)', () => {
       level: 'junior',
       topics: ['custom-x', 'b', 'c'],
       language: 'uk',
+      roleType: 'technical',
     });
     const item = buildPlan(custom, review([1, 5, 5, 1, 5, 5]), rubric, info)[0];
     expect(item.topic).toBe('custom-x');

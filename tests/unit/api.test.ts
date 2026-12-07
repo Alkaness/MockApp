@@ -81,6 +81,52 @@ describe('POST /api/vacancy/analyze', () => {
     },
   );
 
+  it.each([
+    [
+      'Sales Manager B2B SaaS. Шукаємо менеджера з продажу B2B SaaS-продукту для складського обліку. Обов’язки: пошук і кваліфікація лідів, демо разом з engineering-командою, робота із запереченнями, ведення угод у CRM, виконання квартального плану продажів. Вимоги: від 1 року в B2B-продажах, переговори, англійська B1.',
+      'non-technical',
+    ],
+    [
+      'Backend Developer Node.js. Шукаємо junior backend-розробника в продуктову команду. Обов’язки: розробка REST API на Node.js і TypeScript, робота з PostgreSQL, unit-тести, участь у code review. Вимоги: JavaScript або TypeScript, основи HTTP, SQL, Git; плюсом буде Docker і NestJS.',
+      'technical',
+    ],
+    [
+      'Presales Engineer. Шукаємо presales-інженера для B2B SaaS-платформи інтеграцій. Обов’язки: виявлення потреб клієнта разом з менеджером з продажу, технічні демо, відповіді на RFP, пояснення інтеграцій через REST API і вебхуки. Вимоги: досвід роботи з клієнтами, базове розуміння HTTP API і JSON.',
+      'hybrid',
+    ],
+  ])('offline analysis detects the role type: %s', async (text, roleType) => {
+    const { deps } = stubProvider();
+    const { status, json } = await post(
+      analyzeVacancy,
+      { text, language: 'uk' },
+      deps,
+    );
+    expect(status).toBe(200);
+    expect(json.roleType).toBe(roleType);
+    if (roleType === 'non-technical')
+      expect(json.topics.join(' ')).not.toMatch(/API|SQL|код/);
+  });
+
+  it('keeps the role type from the model and fills technical for templates', async () => {
+    const { deps } = stubProvider((call) =>
+      call.kind === 'analyze'
+        ? { roleType: 'hybrid', level: 'junior', topics: ['a', 'b', 'c'] }
+        : undefined,
+    );
+    const custom = await post(
+      analyzeVacancy,
+      { text: vacancy(300), language: 'uk' },
+      deps,
+    );
+    expect(custom.json.roleType).toBe('hybrid');
+    const template = await post(
+      analyzeVacancy,
+      { trackId: 'qa', language: 'uk' },
+      deps,
+    );
+    expect(template.json.roleType).toBe('technical');
+  });
+
   it('rejects an unknown template and a malformed body', async () => {
     const { deps } = stubProvider();
     expect(
@@ -127,6 +173,7 @@ describe('POST /api/vacancy/analyze', () => {
 
   it('treats topics that collapse below 3 after normalization as invalid output', async () => {
     const { deps, generate } = stubProvider(() => ({
+      roleType: 'technical',
       level: 'junior',
       topics: ['git', 'Git', 'GIT'],
     }));
@@ -195,6 +242,7 @@ describe('POST /api/interview/turn', () => {
       level: 'junior',
       topics: data.tracks.find((t) => t.id === 'qa')!.topics.map((t) => t.id),
       language: 'uk',
+      roleType: 'technical',
     });
 
   it('runs a full interview: one follow-up at most, skip, finished after 6 (AC-201-AC-204)', async () => {
@@ -326,6 +374,7 @@ async function finishedState(skipFirst: boolean): Promise<InterviewState> {
         level: 'junior',
         topics: ['git', 'http-rest', 'Власна тема'],
         language: 'uk',
+        roleType: 'technical',
       }),
     },
     deps,
@@ -368,6 +417,7 @@ describe('POST /api/interview/evaluate', () => {
       level: 'junior',
       topics: ['git', 'http-rest', 'sql'],
       language: 'uk',
+      roleType: 'technical',
     });
     expect((await post(evaluateInterview, { state }, deps)).status).toBe(400);
   });

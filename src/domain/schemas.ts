@@ -5,12 +5,15 @@ export const MAX_ANSWER_LENGTH = 4000;
 
 export const levelSchema = z.enum(['intern', 'junior', 'middle']);
 export const langSchema = z.enum(['uk', 'en']);
+export const roleTypeSchema = z.enum(['technical', 'non-technical', 'hybrid']);
 
 export const vacancyAnalysisSchema = z.object({
   trackId: z.string().min(1),
   level: levelSchema,
   topics: z.array(z.string().trim().min(1).max(60)).min(3).max(6),
   language: langSchema,
+  // Default keeps sessions saved before role types (all technical) valid after an update.
+  roleType: roleTypeSchema.default('technical'),
 });
 
 export const slotKindSchema = z.enum(['theory', 'practical', 'behavioral']);
@@ -48,6 +51,7 @@ export const interviewStateSchema = z.object({
 
 export type Level = z.infer<typeof levelSchema>;
 export type Lang = z.infer<typeof langSchema>;
+export type RoleType = z.infer<typeof roleTypeSchema>;
 export type VacancyAnalysis = z.infer<typeof vacancyAnalysisSchema>;
 export type SlotKind = z.infer<typeof slotKindSchema>;
 export type Slot = z.infer<typeof slotSchema>;
@@ -69,6 +73,7 @@ export const trackSchema = z
     id: idSchema,
     title: z.string().trim().min(1),
     level: levelSchema,
+    roleType: roleTypeSchema.default('technical'),
     sampleVacancy: z.string().trim().min(300).max(600),
     topics: z.array(trackTopicSchema).min(3).max(6),
   })

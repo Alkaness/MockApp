@@ -1,4 +1,4 @@
-import type { SlotKind, Turn } from '@/domain/schemas';
+import type { RoleType, SlotKind, Turn } from '@/domain/schemas';
 import type {
   AnalyzeOut,
   LlmCall,
@@ -12,15 +12,39 @@ import type {
 
 const SHORT_ANSWER = 80;
 
-const ANALYSIS: AnalyzeOut = {
-  level: 'junior',
-  topics: [
+const TOPICS: Record<RoleType, string[]> = {
+  technical: [
     'Основи мови програмування',
     'HTTP і REST API',
     'Бази даних і SQL',
     'Git і робота в команді',
   ],
+  'non-technical': [
+    'Ключові процеси ролі',
+    'Робота з клієнтами і запереченнями',
+    'Планування і результати',
+    'Інструменти ролі і CRM',
+  ],
+  // Technical topic last, as the analyze prompt asks for hybrid roles.
+  hybrid: [
+    'Ключові процеси ролі',
+    'Робота з клієнтами і запереченнями',
+    'Презентація рішення клієнту',
+    'Інтеграції і API',
+  ],
 };
+
+// shortcut: keyword match stands in for the model's role classification offline; ambiguous text is non-technical.
+// Whole words only: "engineering team" or "business development" in a sales vacancy must not count.
+const HYBRID =
+  /pre-?sales|sales engineer|solutions? (engineer|architect)|technical (product |project )?manager|технічн\S* (pm|менеджер)/i;
+const TECHNICAL =
+  /\bdevelopers?\b|розробни|програміст|\bengineers?\b|інженер|devops|\bqa\b|тестувальни|backend|frontend|data scientist/i;
+
+export function roleTypeOf(text: string): RoleType {
+  if (HYBRID.test(text)) return 'hybrid';
+  return TECHNICAL.test(text) ? 'technical' : 'non-technical';
+}
 
 const QUESTIONS: Record<SlotKind, string[]> = {
   theory: [
@@ -36,6 +60,9 @@ const QUESTIONS: Record<SlotKind, string[]> = {
     'Розкажіть про ситуацію, коли ви не встигали з дедлайном. Що ви зробили і чого навчилися?',
   ],
 };
+
+const ROLE_CASE =
+  'Ситуаційне завдання з теми «{topic}»: клієнт сумнівається і відкладає рішення. Опишіть, що ви зробите крок за кроком і чому.';
 
 const FOLLOW_UP =
   'Можете розкрити відповідь детальніше і навести конкретний приклад?';
@@ -67,11 +94,21 @@ function review(turn: Turn, criterionIds: string[]): ReviewOut {
 export class MockProvider implements LlmProvider {
   async generate(call: LlmCall): Promise<unknown> {
     switch (call.kind) {
-      case 'analyze':
-        return structuredClone(ANALYSIS);
+      case 'analyze': {
+        const roleType = roleTypeOf(call.text);
+        const out: AnalyzeOut = {
+          roleType,
+          level: 'junior',
+          topics: [...TOPICS[roleType]],
+        };
+        return out;
+      }
       case 'question': {
         const { slot, topicTitle } = call;
-        const variants = QUESTIONS[slot.kind];
+        const variants =
+          slot.kind === 'practical' && call.analysis.roleType !== 'technical'
+            ? [ROLE_CASE]
+            : QUESTIONS[slot.kind];
         const out: QuestionOut = {
           question: variants[slot.index % variants.length].replace(
             '{topic}',

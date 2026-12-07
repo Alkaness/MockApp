@@ -12,6 +12,7 @@ const analysis = {
   level: 'junior' as const,
   topics: ['qa-fundamentals', 'test-design', 'http-rest'],
   language: 'uk' as const,
+  roleType: 'non-technical' as const,
 };
 
 const store = new Map<string, string>();
@@ -38,6 +39,9 @@ describe('session store (FR-014)', () => {
     };
     saveSession(session);
     expect(loadSession()).toEqual(session);
+    expect(loadSession()!.interview!.state.analysis.roleType).toBe(
+      'non-technical',
+    );
 
     const [key] = store.keys();
     const broken = structuredClone(session);
@@ -49,6 +53,14 @@ describe('session store (FR-014)', () => {
 
     store.set(key, '{not json');
     expect(loadSession()).toBeNull();
+
+    // Saved before role types existed: still valid, read as technical (the only kind then).
+    const legacy = structuredClone(session) as Record<string, unknown> & {
+      analysis: Record<string, unknown>;
+    };
+    delete legacy.analysis.roleType;
+    store.set(key, JSON.stringify(legacy));
+    expect(loadSession()!.analysis!.roleType).toBe('technical');
   });
 
   it('resumes the pending question or follow-up without a server call', () => {

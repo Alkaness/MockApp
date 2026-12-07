@@ -38,7 +38,7 @@ describe('MockProvider', () => {
   });
 
   it('drives a full interview where every call matches its schema, without network (AC-501)', async () => {
-    const analyzed: { level: VacancyAnalysis['level']; topics: string[] } =
+    const analyzed: Pick<VacancyAnalysis, 'level' | 'topics' | 'roleType'> =
       await call({
         kind: 'analyze',
         text: 'Шукаємо junior-розробника',
@@ -125,6 +125,7 @@ describe('MockProvider', () => {
         level: 'junior',
         topics: ['a', 'b', 'c'],
         language: 'uk',
+        roleType: 'technical',
       },
       turn,
       criterionIds,
@@ -140,6 +141,7 @@ describe('MockProvider', () => {
       level: 'junior',
       topics: ['a', 'b', 'c'],
       language: 'uk',
+      roleType: 'technical',
     };
     const turn = (answer: string) => ({
       slot: { index: 0, kind: 'theory' as const, topic: 'a' },

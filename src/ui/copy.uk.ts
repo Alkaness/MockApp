@@ -1,12 +1,31 @@
+import type { RoleType, SlotKind } from '@/domain/schemas';
+
 /** Ukrainian decimal comma, one digit: 3.2 -> «3,2». */
 const score1 = (n: number) => n.toFixed(1).replace('.', ',');
+
+const SLOT_KINDS = {
+  theory: 'Теоретичне питання',
+  practical: 'Практичне завдання',
+  behavioral: 'Поведінкове питання',
+};
+// Non-technical and hybrid roles get role questions and situational cases (prompts v3).
+const ROLE_SLOT_KINDS = {
+  theory: 'Питання по ролі',
+  practical: 'Ситуаційне завдання',
+  behavioral: 'Поведінкове питання',
+};
+const ROLE_TYPES: Record<RoleType, string> = {
+  technical: 'технічна',
+  'non-technical': 'нетехнічна',
+  hybrid: 'гібридна',
+};
 
 export const copy = {
   score: score1,
   brand: 'MockUp',
-  title: 'MockUp - практика технічних співбесід',
+  title: 'MockUp - практика співбесід під обрану вакансію',
   description:
-    'Практика технічних співбесід під обрану вакансію - українською, у власному темпі.',
+    'Практика співбесід під обрану вакансію - українською, у власному темпі.',
   privacy:
     'Не додавайте персональні дані до тексту вакансії чи відповідей на питання.',
   // Draft texts for T003, waiting for UI/UX approval before T007.
@@ -19,11 +38,8 @@ export const copy = {
     counter: (used: number, max: number) => `${used} / ${max}`,
   },
   levels: { intern: 'Стажер', junior: 'Junior', middle: 'Middle' },
-  slotKinds: {
-    theory: 'Теоретичне питання',
-    practical: 'Практичне завдання',
-    behavioral: 'Поведінкове питання',
-  },
+  slotKind: (kind: SlotKind, roleType: RoleType) =>
+    (roleType === 'technical' ? SLOT_KINDS : ROLE_SLOT_KINDS)[kind],
   behavioralTopic: 'Поведінкова співбесіда',
   vacancy: {
     heading: 'Під яку вакансію готуємося?',
@@ -46,6 +62,7 @@ export const copy = {
     trackLabel: 'Напрям',
     customTrack: 'Власна вакансія',
     levelLabel: 'Рівень',
+    roleType: (roleType: RoleType) => `Тип ролі: ${ROLE_TYPES[roleType]}`,
     topicsLabel: 'Теми співбесіди',
     confirm: 'Почати',
     change: 'Змінити',

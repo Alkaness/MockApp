@@ -103,6 +103,7 @@ test('E1 scoring quality', { timeout: 0 }, async () => {
             level: track.level,
             topics,
             language: 'uk',
+            roleType: track.roleType,
           },
           turn,
           criterionIds,

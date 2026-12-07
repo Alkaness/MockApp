@@ -18,6 +18,7 @@ const analysis: VacancyAnalysis = {
   level: 'junior',
   topics: ['python-core', 'http-rest', 'sql'],
   language: 'uk',
+  roleType: 'technical',
 };
 
 function answerAll(state: InterviewState, count: number): InterviewState {
