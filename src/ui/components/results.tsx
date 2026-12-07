@@ -6,6 +6,7 @@ import type {
   PlanItem,
   QuestionReview,
   Review,
+  RoleType,
   Turn,
 } from '@/domain/schemas';
 import { postJson } from '@/ui/api-client';
@@ -171,6 +172,7 @@ export function ReviewScreen({
                 <ReviewCard
                   n={i + 1}
                   turn={state.turns[q.slotIndex]}
+                  roleType={state.analysis.roleType}
                   review={q}
                   criteria={criteria}
                   topicTitle={topicTitle}
@@ -207,12 +209,14 @@ function Detail({
 function ReviewCard({
   n,
   turn,
+  roleType,
   review,
   criteria,
   topicTitle,
 }: {
   n: number;
   turn: Turn;
+  roleType: RoleType;
   review: QuestionReview;
   criteria: Criterion[];
   topicTitle: (topic: string) => string;
@@ -234,7 +238,7 @@ function ReviewCard({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-bold">{n}.</span>
-          <Badge>{copy.slotKinds[turn.slot.kind]}</Badge>
+          <Badge>{copy.slotKind(turn.slot.kind, roleType)}</Badge>
           <span className="text-sm text-muted">
             {topicTitle(turn.slot.topic)}
           </span>

@@ -29,7 +29,9 @@ test('template path: C1-C2 with the mouse, no AI analysis, 6 questions', async (
       analyzeBodies.push(r.postDataJSON());
   });
   await page.goto('/');
-  await expect(page).toHaveTitle('MockUp - практика технічних співбесід');
+  await expect(page).toHaveTitle(
+    'MockUp - практика співбесід під обрану вакансію',
+  );
   await expect(page.locator('html')).toHaveAttribute('lang', 'uk');
   await expect(page.getByText(/Не додавайте персональні дані/)).toBeVisible(); // AC-105
 
@@ -40,6 +42,7 @@ test('template path: C1-C2 with the mouse, no AI analysis, 6 questions', async (
     page.getByRole('heading', { name: 'Перевірте, до чого готуємося' }),
   ).toBeVisible();
   await expect(page.getByText('Junior QA Engineer')).toBeVisible();
+  await expect(page.getByText('Тип ролі: технічна')).toBeVisible();
   expect(analyzeBodies).toEqual([{ trackId: 'qa', language: 'uk' }]); // AC-103
 
   await page.getByRole('button', { name: 'Почати', exact: true }).click();
@@ -72,6 +75,22 @@ test('pasted text: validation, AI analysis, «Змінити» keeps the text', 
   await expect(page.getByText('HTTP і REST API')).toBeVisible();
   await page.getByRole('button', { name: 'Змінити' }).click();
   await expect(page.getByLabel('Текст вакансії')).toHaveValue(VACANCY);
+});
+
+test('non-technical vacancy: role type on confirm, role labels in the interview', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page
+    .getByLabel('Текст вакансії')
+    .fill(
+      'Sales Manager B2B SaaS. Шукаємо менеджера з продажу B2B SaaS-продукту для складського обліку. Обов’язки: пошук і кваліфікація лідів, демо разом з engineering-командою, робота із запереченнями, ведення угод у CRM, виконання квартального плану продажів. Вимоги: від 1 року в B2B-продажах, переговори.',
+    );
+  await page.getByRole('button', { name: 'Почати співбесіду' }).click();
+  await expect(page.getByText('Тип ролі: нетехнічна')).toBeVisible();
+  await page.getByRole('button', { name: 'Почати', exact: true }).click();
+  await expect(page.getByText('Питання по ролі')).toBeVisible();
+  await expect(page.getByText('Теоретичне питання')).toHaveCount(0);
 });
 
 test('analysis error shows retry and template offer, text is kept', async ({
