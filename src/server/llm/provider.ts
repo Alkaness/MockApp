@@ -2,6 +2,7 @@ import { z } from 'zod';
 import {
   criterionScoreSchema,
   levelSchema,
+  roleTypeSchema,
   type Lang,
   type Slot,
   type Turn,
@@ -11,6 +12,7 @@ import {
 // Model output contracts. Provider output is untrusted: callers validate it with these schemas.
 
 export const analyzeOutSchema = z.object({
+  roleType: roleTypeSchema,
   level: levelSchema,
   topics: z.array(z.string().trim().min(1).max(60)).min(3).max(6),
 });
